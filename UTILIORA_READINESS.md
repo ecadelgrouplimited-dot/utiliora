@@ -65,7 +65,7 @@ Checklist against the criteria the site's own AdSense Readiness Auditor uses:
 - [x] Original, unique content on high-traffic pages (26 tools + 59 pairs)
 - [x] Fast, mobile-first pages (Core Web Vitals-friendly payloads)
 - [x] HTTPS with clean canonical URLs
-- [x] AdSense account meta tag already in the page head (`ca-pub-8247984832507820`)
+- [x] AdSense account meta tag already in the page head (`ca-pub-2871314794508861`)
 - [ ] **Wait for 2–4 weeks of organic traffic in GSC before applying** —
   approvals favor sites with real visitors and crawl history
 - [ ] After approval: publish `ads.txt` with the publisher ID immediately
