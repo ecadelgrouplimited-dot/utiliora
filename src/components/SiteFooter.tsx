@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 import { HOSTINGER_AFFILIATE_URL } from "@/lib/affiliates";
 
@@ -17,11 +18,11 @@ export function SiteFooter() {
         </div>
 
         <nav className="footer-links" aria-label="Footer links">
-          <a href="/tools">{t("footer.tools", undefined, "Tools")}</a>
-          <a href="/about">{t("footer.about", undefined, "About")}</a>
-          <a href="/contact">{t("footer.contact", undefined, "Contact")}</a>
-          <a href="/privacy">{t("footer.privacy", undefined, "Privacy")}</a>
-          <a href="/terms">{t("footer.terms", undefined, "Terms")}</a>
+          <Link href="/tools">{t("footer.tools", undefined, "Tools")}</Link>
+          <Link href="/about">{t("footer.about", undefined, "About")}</Link>
+          <Link href="/contact">{t("footer.contact", undefined, "Contact")}</Link>
+          <Link href="/privacy">{t("footer.privacy", undefined, "Privacy")}</Link>
+          <Link href="/terms">{t("footer.terms", undefined, "Terms")}</Link>
         </nav>
 
         <div className="footer-socials" aria-label="Social links">

@@ -16,10 +16,10 @@ import {
 } from "@/lib/unit-pairs";
 
 interface ToolPageProps {
-  params: {
+  params: Promise<{
     category: string;
     tool: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -35,12 +35,13 @@ export function generateStaticParams() {
   ];
 }
 
-function getUnitPairForParams(params: ToolPageProps["params"]) {
+function getUnitPairForParams(params: Awaited<ToolPageProps["params"]>) {
   if (params.category !== "converters") return null;
   return getUnitPairBySlug(params.tool);
 }
 
-export function generateMetadata({ params }: ToolPageProps): Metadata {
+export async function generateMetadata({ params: paramsPromise }: ToolPageProps): Promise<Metadata> {
+  const params = await paramsPromise;
   const tool = getToolByCategoryAndSlug(params.category, params.tool);
   if (!tool) {
     const pairDef = getUnitPairForParams(params);
@@ -161,7 +162,8 @@ function buildJsonLd(
   return [softwareApplication, breadcrumb, faqPage];
 }
 
-export default function ToolPage({ params }: ToolPageProps) {
+export default async function ToolPage({ params: paramsPromise }: ToolPageProps) {
+  const params = await paramsPromise;
   const tool = getToolByCategoryAndSlug(params.category, params.tool);
   if (!tool) {
     const pairDef = getUnitPairForParams(params);

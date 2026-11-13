@@ -8,10 +8,11 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 interface CategoryImageProps {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }
 
-export default function Image({ params }: CategoryImageProps) {
+export default async function Image({ params: paramsPromise }: CategoryImageProps) {
+  const params = await paramsPromise;
   const category = getCategory(params.category);
   const toolCount = category ? getToolsByCategory(category.slug).length : 0;
 

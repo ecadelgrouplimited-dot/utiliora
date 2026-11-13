@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/ToolCard";
@@ -5,16 +6,17 @@ import { SITE_NAME, absoluteUrl, ogImages } from "@/lib/site";
 import { getWorkflowBundleBySlug, getWorkflowBundles } from "@/lib/growth";
 
 interface WorkflowBundlePageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
   return getWorkflowBundles().map((bundle) => ({ slug: bundle.slug }));
 }
 
-export function generateMetadata({ params }: WorkflowBundlePageProps): Metadata {
+export async function generateMetadata({ params: paramsPromise }: WorkflowBundlePageProps): Promise<Metadata> {
+  const params = await paramsPromise;
   const bundle = getWorkflowBundleBySlug(params.slug);
   if (!bundle) return {};
 
@@ -40,7 +42,8 @@ export function generateMetadata({ params }: WorkflowBundlePageProps): Metadata 
   };
 }
 
-export default function WorkflowBundlePage({ params }: WorkflowBundlePageProps) {
+export default async function WorkflowBundlePage({ params: paramsPromise }: WorkflowBundlePageProps) {
+  const params = await paramsPromise;
   const bundle = getWorkflowBundleBySlug(params.slug);
   if (!bundle) notFound();
 
@@ -65,9 +68,9 @@ export default function WorkflowBundlePage({ params }: WorkflowBundlePageProps) 
     <>
       <div className="site-container page-stack">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
           <span>/</span>
-          <a href="/workflows">Workflows</a>
+          <Link href="/workflows">Workflows</Link>
           <span>/</span>
           <span aria-current="page">{bundle.title}</span>
         </nav>

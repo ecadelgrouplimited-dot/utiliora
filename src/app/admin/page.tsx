@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminPage() {
-  const cookieStore = cookies();
+export default async function AdminPage() {
+  const cookieStore = await cookies();
   const sessionToken = cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value;
   const session = verifyAdminSessionToken(sessionToken);
 

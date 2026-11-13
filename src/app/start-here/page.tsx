@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ToolCard } from "@/components/ToolCard";
 import { WorkflowBundleCard } from "@/components/WorkflowBundleCard";
@@ -42,12 +43,12 @@ export default function StartHerePage() {
           the most common jobs fastest.
         </p>
         <div className="hero-cta">
-          <a className="action-link" href="/workflows">
+          <Link className="action-link" href="/workflows">
             Browse workflows
-          </a>
-          <a className="action-link" href="/tools">
+          </Link>
+          <Link className="action-link" href="/tools">
             Open full directory
-          </a>
+          </Link>
         </div>
       </section>
 

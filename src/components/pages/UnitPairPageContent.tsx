@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { UnitPairConverter } from "@/components/UnitPairConverter";
 import {
   buildPairFaq,
@@ -31,9 +32,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
   return (
     <div className="site-container page-stack">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <Link href="/">Home</Link>
         <span>/</span>
-        <a href="/converters">Converters</a>
+        <Link href="/converters">Converters</Link>
         <span>/</span>
         <span aria-current="page">
           {pairDef.fromAbbr} to {pairDef.toAbbr}
@@ -138,9 +139,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
               {entry.fromAbbr} to {entry.toAbbr}
             </a>
           ))}
-          <a className="chip-link" href="/converters">
+          <Link className="chip-link" href="/converters">
             All converters
-          </a>
+          </Link>
         </div>
       </section>
     </div>

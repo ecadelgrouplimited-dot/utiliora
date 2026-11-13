@@ -9,10 +9,11 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 interface ToolImageProps {
-  params: { category: string; tool: string };
+  params: Promise<{ category: string; tool: string }>;
 }
 
-export default function Image({ params }: ToolImageProps) {
+export default async function Image({ params: paramsPromise }: ToolImageProps) {
+  const params = await paramsPromise;
   const tool = getToolByCategoryAndSlug(params.category, params.tool);
   const category = tool ? getCategory(tool.category) : null;
 

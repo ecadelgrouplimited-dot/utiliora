@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import NextImage from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Code2, Grid2x2, History, Home, Sparkles, SquareKanban } from "lucide-react";
@@ -213,7 +214,7 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="site-container header-inner">
-          <a className="brand" href="/">
+          <Link className="brand" href="/">
             <span className="brand-mark" aria-hidden>
               <NextImage src="/branding/utiliora-mark-96.png" alt="" width={32} height={32} priority />
             </span>
@@ -221,23 +222,23 @@ export function SiteHeader() {
               <strong>{t("brand.name", undefined, "Utiliora")}</strong>
               <small>{t("brand.tagline", undefined, "Simple tools. Instant results.")}</small>
             </span>
-          </a>
+          </Link>
 
           <div className="desktop-nav">
             <div className="main-nav-wrap">
               <nav aria-label="Primary navigation" className="main-nav" ref={desktopNavScrollRef}>
-                <a href="/start-here">
+                <Link href="/start-here">
                   <Sparkles size={14} />
                   <span>{t("nav.start_here", undefined, "Start Here")}</span>
-                </a>
-                <a href="/workflows">
+                </Link>
+                <Link href="/workflows">
                   <SquareKanban size={14} />
                   <span>{t("nav.workflows", undefined, "Workflows")}</span>
-                </a>
-                <a href="/tools">
+                </Link>
+                <Link href="/tools">
                   <Grid2x2 size={14} />
                   <span>{t("nav.all_tools", undefined, "All Tools")}</span>
-                </a>
+                </Link>
                 {categories.map((category) => (
                   <a key={category.slug} href={`/${category.slug}`}>
                     <span>{t(`category.${category.slug}.title`, undefined, category.title)}</span>
@@ -256,8 +257,8 @@ export function SiteHeader() {
               ) : null}
             </div>
             <nav className="main-nav-meta" aria-label="Company links">
-              <a href="/about">{t("nav.about", undefined, "About")}</a>
-              <a href="/contact">{t("nav.contact", undefined, "Contact")}</a>
+              <Link href="/about">{t("nav.about", undefined, "About")}</Link>
+              <Link href="/contact">{t("nav.contact", undefined, "Contact")}</Link>
             </nav>
           </div>
         </div>
@@ -267,23 +268,23 @@ export function SiteHeader() {
         aria-label="Mobile quick access"
         className={`mobile-quick-nav ${mobileNavHidden ? "mobile-quick-nav-hidden" : ""} ${mobileNavCompact ? "mobile-quick-nav-compact" : ""}`}
       >
-        <a
+        <Link
           href="/"
           className={`mobile-quick-link ${isActive("/") ? "mobile-quick-link-active" : ""}`}
           aria-current={isActive("/") ? "page" : undefined}
         >
           <Home size={17} />
           <span>{t("nav.home", undefined, "Home")}</span>
-        </a>
+        </Link>
 
-        <a
+        <Link
           href="/tools"
           className={`mobile-quick-link ${isActive("/tools") ? "mobile-quick-link-active" : ""}`}
           aria-current={isActive("/tools") ? "page" : undefined}
         >
           <Grid2x2 size={17} />
           <span>{t("nav.tools", undefined, "Tools")}</span>
-        </a>
+        </Link>
 
         <a
           href={recentHref}
@@ -331,34 +332,34 @@ export function SiteHeader() {
                     </a>
                   ))}
                 </div>
-                <a
+                <Link
                   className="mobile-quick-all-link"
                   href="/tools"
                 >
                   {t("nav.browse_all_tools", undefined, "Browse all tools")}
-                </a>
+                </Link>
               </div>
             </div>
           ) : null}
         </div>
 
-        <a
+        <Link
           href="/developer-tools"
           className={`mobile-quick-link ${isActive("/developer-tools") ? "mobile-quick-link-active" : ""}`}
           aria-current={isActive("/developer-tools") ? "page" : undefined}
         >
           <Code2 size={17} />
           <span>{t("nav.dev", undefined, "Dev")}</span>
-        </a>
+        </Link>
 
-        <a
+        <Link
           href="/productivity-tools"
           className={`mobile-quick-link ${isActive("/productivity-tools") ? "mobile-quick-link-active" : ""}`}
           aria-current={isActive("/productivity-tools") ? "page" : undefined}
         >
           <SquareKanban size={17} />
           <span>{t("nav.focus", undefined, "Focus")}</span>
-        </a>
+        </Link>
       </nav>
     </>
   );

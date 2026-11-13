@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { RelatedTools } from "@/components/RelatedTools";
@@ -45,7 +46,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
   return (
     <div className="site-container page-stack">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">{t("tool.breadcrumb_home", undefined, "Home")}</a>
+        <Link href="/">{t("tool.breadcrumb_home", undefined, "Home")}</Link>
         <span>/</span>
         <a href={`/${tool.category}`}>{translatedCategoryTitle}</a>
         <span>/</span>
@@ -184,9 +185,9 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
             >
               Open {nextStepTool.title}
             </a>
-            <a className="action-button secondary" href="/start-here">
+            <Link className="action-button secondary" href="/start-here">
               View curated shortlist
-            </a>
+            </Link>
           </div>
         </section>
       ) : null}

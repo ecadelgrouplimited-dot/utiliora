@@ -8,16 +8,17 @@ import { getToolsByCategory } from "@/lib/tools";
 import { getAllUnitPairs } from "@/lib/unit-pairs";
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     category: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
   return orderedCategorySlugs().map((category) => ({ category }));
 }
 
-export function generateMetadata({ params }: CategoryPageProps): Metadata {
+export async function generateMetadata({ params: paramsPromise }: CategoryPageProps): Promise<Metadata> {
+  const params = await paramsPromise;
   const category = getCategory(params.category);
   if (!category) return {};
   const tools = getToolsByCategory(category.slug);
@@ -50,7 +51,8 @@ export function generateMetadata({ params }: CategoryPageProps): Metadata {
   };
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({ params: paramsPromise }: CategoryPageProps) {
+  const params = await paramsPromise;
   const category = getCategory(params.category);
   if (!category) notFound();
 

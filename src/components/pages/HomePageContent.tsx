@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
@@ -41,15 +42,15 @@ export function HomePageContent({
           )}
         </p>
         <div className="hero-cta">
-          <a className="action-link" href="/start-here">
+          <Link className="action-link" href="/start-here">
             {t("home.cta_start_here", undefined, "Start here")}
-          </a>
-          <a className="action-link" href="/workflows">
+          </Link>
+          <Link className="action-link" href="/workflows">
             {t("home.cta_workflows", undefined, "Browse workflow bundles")}
-          </a>
-          <a className="action-link" href="/tools">
+          </Link>
+          <Link className="action-link" href="/tools">
             {t("home.cta_explore", undefined, "Explore all tools")}
-          </a>
+          </Link>
           <span>{`${allTools.length}+ ${t("home.tools_live_suffix", undefined, "tools live and growing weekly.")}`}</span>
         </div>
         <div className="chip-row">
@@ -65,7 +66,7 @@ export function HomePageContent({
       <section className="content-block info-card">
         <div className="section-head">
           <h2>{t("home.featured_workflows", undefined, "Start with ready-made workflows")}</h2>
-          <a href="/workflows">{t("home.view_all_workflows", undefined, "View all workflows")}</a>
+          <Link href="/workflows">{t("home.view_all_workflows", undefined, "View all workflows")}</Link>
         </div>
         <p>
           {t(
@@ -84,7 +85,7 @@ export function HomePageContent({
       <section>
         <div className="section-head">
           <h2>{t("home.hero_tools", undefined, "Featured hero tools")}</h2>
-          <a href="/start-here">{t("home.view_best_tools", undefined, "See recommended tools")}</a>
+          <Link href="/start-here">{t("home.view_best_tools", undefined, "See recommended tools")}</Link>
         </div>
         <div className="tool-grid">
           {featuredTools.map((tool) => (
@@ -115,7 +116,7 @@ export function HomePageContent({
       <section>
         <div className="section-head">
           <h2>{t("home.popular", undefined, "Recently added tools")}</h2>
-          <a href="/tools">{t("home.view_full_directory", undefined, "View full directory")}</a>
+          <Link href="/tools">{t("home.view_full_directory", undefined, "View full directory")}</Link>
         </div>
         <div className="tool-grid">
           {latestTools.map((tool) => (
@@ -134,10 +135,10 @@ export function HomePageContent({
           )}
         </p>
         <div className="chip-row">
-          <a className="chip-link" href="/seo-tools/meta-tag-generator">SEO launch tasks</a>
-          <a className="chip-link" href="/image-tools/background-remover">Creator asset tasks</a>
-          <a className="chip-link" href="/productivity-tools/bank-statement-normalizer-expense-intelligence">Money clarity tasks</a>
-          <a className="chip-link" href="/productivity-tools/job-application-kit-builder">Career prep tasks</a>
+          <Link className="chip-link" href="/seo-tools/meta-tag-generator">SEO launch tasks</Link>
+          <Link className="chip-link" href="/image-tools/background-remover">Creator asset tasks</Link>
+          <Link className="chip-link" href="/productivity-tools/bank-statement-normalizer-expense-intelligence">Money clarity tasks</Link>
+          <Link className="chip-link" href="/productivity-tools/job-application-kit-builder">Career prep tasks</Link>
         </div>
       </section>
 
@@ -151,18 +152,18 @@ export function HomePageContent({
           )}
         </p>
         <div className="button-row">
-          <a className="action-button secondary" href="/about">
+          <Link className="action-button secondary" href="/about">
             {t("nav.about", undefined, "About")}
-          </a>
-          <a className="action-button secondary" href="/contact">
+          </Link>
+          <Link className="action-button secondary" href="/contact">
             {t("nav.contact", undefined, "Contact")}
-          </a>
-          <a className="action-button secondary" href="/privacy">
+          </Link>
+          <Link className="action-button secondary" href="/privacy">
             {t("footer.privacy", undefined, "Privacy")}
-          </a>
-          <a className="action-button secondary" href="/terms">
+          </Link>
+          <Link className="action-button secondary" href="/terms">
             {t("footer.terms", undefined, "Terms")}
-          </a>
+          </Link>
         </div>
       </section>
     </div>
