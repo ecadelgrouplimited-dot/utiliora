@@ -86,8 +86,6 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("notificationclick", (event) => {
-  // Only handle Utiliora's own notifications; leave others (e.g. Monetag) to their handlers.
-  if (event.notification?.tag !== "utiliora-pwa") return;
   event.notification.close();
   const targetUrl = event.notification?.data?.url || "/tools";
 
@@ -108,17 +106,3 @@ self.addEventListener("notificationclick", (event) => {
     }),
   );
 });
-
-// --- Monetag (Multitag) — required for site verification & ad delivery. Do not remove. ---
-// Loaded last so Utiliora's fetch/offline handlers above register first.
-// Wrapped in try/catch so an ad blocker blocking the script can't break PWA install.
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12252666
-}
-self.lary = ""
-try {
-  importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
-} catch (e) {
-  // ignore — Monetag script unavailable
-}
