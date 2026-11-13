@@ -1,27 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import type { ToolDefinition } from "@/lib/types";
+import { ToolRenderer as ToolRendererImpl } from "@/components/ToolRendererImpl";
 
 /*
- * The tool implementations live in ToolRendererImpl (all 85 tools in one
- * module). Loading it with next/dynamic keeps that bundle out of the tool
- * page's critical chunk, so the page shell hydrates before the tool code
- * downloads. ssr: true keeps the server-rendered HTML for crawlers and
- * first paint, so there is no layout shift on initial load.
+ * ToolRendererImpl is now only the dispatchers; each tool's implementation
+ * lives in src/components/tools/<Tool>.tsx and is loaded with next/dynamic
+ * (SSR kept), so a tool page ships only its own tool's code.
  */
-const ToolRendererImpl = dynamic(
-  () => import("@/components/ToolRendererImpl").then((mod) => mod.ToolRenderer),
-  {
-    ssr: true,
-    loading: () => (
-      <section className="content-block" aria-busy="true">
-        <p>Loading tool…</p>
-      </section>
-    ),
-  },
-);
-
 interface ToolRendererProps {
   tool: ToolDefinition;
 }
