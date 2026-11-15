@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import type { ToolCategorySlug, ToolDefinition } from "@/lib/types";
@@ -178,20 +177,20 @@ export function ToolSearch({ tools }: ToolSearchProps) {
       <ul className="search-results" role="list">
         {unitPairMatches.map((pair) => (
           <li key={`pair-${pair.slug}`}>
-            <Link href={`/converters/${pair.slug}`}>
+            <a href={`/converters/${pair.slug}`}>
               <span>{buildPairTitle(pair)}</span>
               <small>
                 Instant unit converter · 1 {pair.fromAbbr} = {getUnitRate(pair)} {pair.toAbbr}
               </small>
-            </Link>
+            </a>
           </li>
         ))}
         {results.map((tool) => (
           <li key={`${tool.category}-${tool.slug}`}>
-            <Link href={`/${tool.category}/${tool.slug}`}>
+            <a href={`/${tool.category}/${tool.slug}`}>
               <span>{tool.title}</span>
               <small>{tool.summary}</small>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

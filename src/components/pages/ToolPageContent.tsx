@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { RelatedTools } from "@/components/RelatedTools";
@@ -46,9 +45,9 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
   return (
     <div className="site-container page-stack">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">{t("tool.breadcrumb_home", undefined, "Home")}</Link>
+        <a href="/">{t("tool.breadcrumb_home", undefined, "Home")}</a>
         <span>/</span>
-        <Link href={`/${tool.category}`}>{translatedCategoryTitle}</Link>
+        <a href={`/${tool.category}`}>{translatedCategoryTitle}</a>
         <span>/</span>
         <span aria-current="page">{tool.title}</span>
       </nav>
@@ -169,7 +168,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
             After <strong>{tool.title}</strong>, people often continue with <strong>{nextStepTool.title}</strong>.
           </p>
           <div className="button-row">
-            <Link
+            <a
               className="action-button"
               href={`/${nextStepTool.category}/${nextStepTool.slug}`}
               onClick={() =>
@@ -182,10 +181,10 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
               }
             >
               Open {nextStepTool.title}
-            </Link>
-            <Link className="action-button secondary" href="/start-here">
+            </a>
+            <a className="action-button secondary" href="/start-here">
               Browse popular tools
-            </Link>
+            </a>
           </div>
         </section>
       ) : null}
@@ -196,7 +195,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
           <p>Follow a guided sequence of tools to finish the whole job, not just one step.</p>
           <div className="chip-row">
             {workflowBundles.map((bundle) => (
-              <Link
+              <a
                 key={bundle.slug}
                 className="chip-link"
                 href={`/workflows/${bundle.slug}`}
@@ -209,7 +208,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
                 }
               >
                 {bundle.title}
-              </Link>
+              </a>
             ))}
           </div>
         </section>

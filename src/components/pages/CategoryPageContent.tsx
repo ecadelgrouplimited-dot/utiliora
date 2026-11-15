@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { ToolCard } from "@/components/ToolCard";
 import { useLocale } from "@/components/LocaleProvider";
@@ -42,9 +41,9 @@ export function CategoryPageContent({ category, tools, categoryAffiliateOffer, u
           <p>Jump straight to a dedicated converter with the formula and a full conversion table.</p>
           <div className="chip-row">
             {unitPairs.map((pairDef) => (
-              <Link key={pairDef.slug} className="chip-link" href={`/converters/${pairDef.slug}`}>
+              <a key={pairDef.slug} className="chip-link" href={`/converters/${pairDef.slug}`}>
                 {pairDef.fromAbbr} to {pairDef.toAbbr}
-              </Link>
+              </a>
             ))}
           </div>
         </section>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/ToolCard";
@@ -68,9 +67,9 @@ export default async function WorkflowBundlePage({ params: paramsPromise }: Work
     <>
       <div className="site-container page-stack">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <a href="/">Home</a>
           <span>/</span>
-          <Link href="/workflows">Workflows</Link>
+          <a href="/workflows">Workflows</a>
           <span>/</span>
           <span aria-current="page">{bundle.title}</span>
         </nav>

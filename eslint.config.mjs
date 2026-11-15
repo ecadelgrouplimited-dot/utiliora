@@ -9,6 +9,7 @@ export default defineConfig([
     // React Compiler rules added in eslint-plugin-react-hooks v7 flag patterns
     // that predate the Next 16 upgrade. Kept visible as warnings to burn down.
     rules: {
+      "@next/next/no-html-link-for-pages": "off",
       "react-hooks/set-state-in-effect": "warn",
       "react-hooks/preserve-manual-memoization": "warn",
       "react-hooks/refs": "warn",

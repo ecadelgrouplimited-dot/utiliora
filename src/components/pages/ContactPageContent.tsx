@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { SpreadWordPanel } from "@/components/SpreadWordPanel";
 import { useLocale } from "@/components/LocaleProvider";
 import { absoluteUrl } from "@/lib/site";
@@ -56,16 +55,16 @@ export function ContactPageContent() {
           <h2>{t("contact.links_title", undefined, "Useful links")}</h2>
           <ul className="plain-list">
             <li>
-              <Link href="/tools">{t("contact.links_tools", undefined, "Browse all tools")}</Link>
+              <a href="/tools">{t("contact.links_tools", undefined, "Browse all tools")}</a>
             </li>
             <li>
-              <Link href="/about">{t("contact.links_about", undefined, "About Utiliora")}</Link>
+              <a href="/about">{t("contact.links_about", undefined, "About Utiliora")}</a>
             </li>
             <li>
-              <Link href="/privacy">{t("contact.links_privacy", undefined, "Privacy policy")}</Link>
+              <a href="/privacy">{t("contact.links_privacy", undefined, "Privacy policy")}</a>
             </li>
             <li>
-              <Link href="/terms">{t("contact.links_terms", undefined, "Terms of use")}</Link>
+              <a href="/terms">{t("contact.links_terms", undefined, "Terms of use")}</a>
             </li>
           </ul>
         </article>

@@ -1,14 +1,22 @@
-const CACHE_NAME = "utiliora-shell-v1";
+const CACHE_NAME = "utiliora-shell-v3";
 const OFFLINE_URL = "/offline.html";
 const APP_SHELL = [
-  "/",
-  "/tools",
   OFFLINE_URL,
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/branding/utiliora-mark-96.png",
   "/branding/utiliora-logo.png",
 ];
+
+function isStaticAssetPathname(pathname) {
+  return (
+    pathname === OFFLINE_URL ||
+    pathname.startsWith("/_next/static/") ||
+    pathname.startsWith("/icons/") ||
+    pathname.startsWith("/branding/") ||
+    pathname.startsWith("/fonts/")
+  );
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -37,28 +45,39 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  // Never intercept Next.js RSC / Router prefetch / API requests
+  if (
+    request.headers.get("RSC") === "1" ||
+    request.headers.has("Next-Router-Prefetch") ||
+    request.headers.has("Next-Router-Segment-Prefetch") ||
+    request.headers.has("Next-Router-State-Tree") ||
+    requestUrl.searchParams.has("_rsc") ||
+    requestUrl.pathname.startsWith("/api/")
+  ) {
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone)).catch(() => undefined);
-          return response;
-        })
-        .catch(async () => {
-          const cache = await caches.open(CACHE_NAME);
-          return (await cache.match(request)) || (await cache.match(OFFLINE_URL));
-        }),
+      fetch(request).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(OFFLINE_URL)) || Response.error();
+      }),
     );
     return;
   }
 
-  if (requestUrl.origin !== self.location.origin) return;
+  if (!isStaticAssetPathname(requestUrl.pathname)) {
+    return;
+  }
+
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const networkResponse = fetch(request)
         .then((response) => {
-          if (response && response.status === 200 && response.type !== "opaque") {
+          if (response && response.status === 200 && response.type !== "opaque" && !response.redirected) {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone)).catch(() => undefined);
           }

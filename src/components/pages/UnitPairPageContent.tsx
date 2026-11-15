@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { UnitPairConverter } from "@/components/UnitPairConverter";
 import {
   buildPairFaq,
@@ -32,9 +31,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
   return (
     <div className="site-container page-stack">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <a href="/">Home</a>
         <span>/</span>
-        <Link href="/converters">Converters</Link>
+        <a href="/converters">Converters</a>
         <span>/</span>
         <span aria-current="page">
           {pairDef.fromAbbr} to {pairDef.toAbbr}
@@ -113,9 +112,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
           <h2>Convert the other way</h2>
           <p>
             Need {pairDef.toAbbr} to {pairDef.fromAbbr} instead? Use the dedicated{" "}
-            <Link href={`/converters/${reverse.slug}`}>
+            <a href={`/converters/${reverse.slug}`}>
               {capitalize(reverse.fromName)} to {capitalize(reverse.toName)} converter
-            </Link>
+            </a>
             .
           </p>
         </section>
@@ -135,13 +134,13 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
         <h2>More unit converters</h2>
         <div className="chip-row">
           {related.map((entry) => (
-            <Link key={entry.slug} className="chip-link" href={`/converters/${entry.slug}`}>
+            <a key={entry.slug} className="chip-link" href={`/converters/${entry.slug}`}>
               {entry.fromAbbr} to {entry.toAbbr}
-            </Link>
+            </a>
           ))}
-          <Link className="chip-link" href="/converters">
+          <a className="chip-link" href="/converters">
             All converters
-          </Link>
+          </a>
         </div>
       </section>
     </div>

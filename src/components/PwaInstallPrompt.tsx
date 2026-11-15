@@ -39,8 +39,11 @@ async function getOrRegisterServiceWorker(): Promise<ServiceWorkerRegistration |
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return null;
   try {
     const existing = await navigator.serviceWorker.getRegistration("/");
-    if (existing) return existing;
-    return await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    if (existing) {
+      void existing.update().catch(() => undefined);
+      return existing;
+    }
+    return await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
   } catch {
     return null;
   }

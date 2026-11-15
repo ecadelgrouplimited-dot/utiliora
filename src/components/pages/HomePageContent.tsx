@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
@@ -42,15 +41,15 @@ export function HomePageContent({
           )}
         </p>
         <div className="hero-cta">
-          <Link className="action-link" href="/start-here">
+          <a className="action-link" href="/start-here">
             {t("home.cta_start_here", undefined, "Start here")}
-          </Link>
-          <Link className="action-link" href="/workflows">
+          </a>
+          <a className="action-link" href="/workflows">
             {t("home.cta_workflows", undefined, "Browse workflow bundles")}
-          </Link>
-          <Link className="action-link" href="/tools">
+          </a>
+          <a className="action-link" href="/tools">
             {t("home.cta_explore", undefined, "Explore all tools")}
-          </Link>
+          </a>
           <span>{`${allTools.length}+ ${t("home.tools_live_suffix", undefined, "tools live and growing weekly.")}`}</span>
         </div>
         <div className="chip-row">
@@ -66,7 +65,7 @@ export function HomePageContent({
       <section className="content-block info-card">
         <div className="section-head">
           <h2>{t("home.featured_workflows", undefined, "Start with ready-made workflows")}</h2>
-          <Link href="/workflows">{t("home.view_all_workflows", undefined, "View all workflows")}</Link>
+          <a href="/workflows">{t("home.view_all_workflows", undefined, "View all workflows")}</a>
         </div>
         <p>
           {t(
@@ -85,7 +84,7 @@ export function HomePageContent({
       <section>
         <div className="section-head">
           <h2>{t("home.hero_tools", undefined, "Featured hero tools")}</h2>
-          <Link href="/start-here">{t("home.view_best_tools", undefined, "See recommended tools")}</Link>
+          <a href="/start-here">{t("home.view_best_tools", undefined, "See recommended tools")}</a>
         </div>
         <div className="tool-grid">
           {featuredTools.map((tool) => (
@@ -104,7 +103,7 @@ export function HomePageContent({
             <article key={category.slug} className="category-card">
               <h2>
                 <CategoryIcon category={category.slug} size={16} />
-                <Link href={`/${category.slug}`}>{title}</Link>
+                <a href={`/${category.slug}`}>{title}</a>
               </h2>
               <p>{description}</p>
               <small>{t("home.tools_available", { count }, `${count} tools available`)}</small>
@@ -116,29 +115,29 @@ export function HomePageContent({
       <section className="content-block info-card">
         <div className="section-head">
           <h2>Popular instant unit converters</h2>
-          <Link href="/converters">See all converters</Link>
+          <a href="/converters">See all converters</a>
         </div>
         <p>One-click unit conversions with exact formulas and reference tables.</p>
         <div className="chip-row">
-          <Link className="chip-link" href="/converters/cm-to-feet">cm to feet</Link>
-          <Link className="chip-link" href="/converters/feet-to-cm">feet to cm</Link>
-          <Link className="chip-link" href="/converters/kg-to-lbs">kg to lbs</Link>
-          <Link className="chip-link" href="/converters/lbs-to-kg">lbs to kg</Link>
-          <Link className="chip-link" href="/converters/celsius-to-fahrenheit">°C to °F</Link>
-          <Link className="chip-link" href="/converters/fahrenheit-to-celsius">°F to °C</Link>
-          <Link className="chip-link" href="/converters/acres-to-hectares">acres to hectares</Link>
-          <Link className="chip-link" href="/converters/km-to-miles">km to miles</Link>
-          <Link className="chip-link" href="/converters/inches-to-cm">inches to cm</Link>
-          <Link className="chip-link" href="/converters/liters-to-gallons">liters to gallons</Link>
-          <Link className="chip-link" href="/converters/gb-to-mb">GB to MB</Link>
-          <Link className="chip-link" href="/converters/bar-to-psi">bar to psi</Link>
+          <a className="chip-link" href="/converters/cm-to-feet">cm to feet</a>
+          <a className="chip-link" href="/converters/feet-to-cm">feet to cm</a>
+          <a className="chip-link" href="/converters/kg-to-lbs">kg to lbs</a>
+          <a className="chip-link" href="/converters/lbs-to-kg">lbs to kg</a>
+          <a className="chip-link" href="/converters/celsius-to-fahrenheit">°C to °F</a>
+          <a className="chip-link" href="/converters/fahrenheit-to-celsius">°F to °C</a>
+          <a className="chip-link" href="/converters/acres-to-hectares">acres to hectares</a>
+          <a className="chip-link" href="/converters/km-to-miles">km to miles</a>
+          <a className="chip-link" href="/converters/inches-to-cm">inches to cm</a>
+          <a className="chip-link" href="/converters/liters-to-gallons">liters to gallons</a>
+          <a className="chip-link" href="/converters/gb-to-mb">GB to MB</a>
+          <a className="chip-link" href="/converters/bar-to-psi">bar to psi</a>
         </div>
       </section>
 
       <section>
         <div className="section-head">
           <h2>{t("home.popular", undefined, "Recently added tools")}</h2>
-          <Link href="/tools">{t("home.view_full_directory", undefined, "View full directory")}</Link>
+          <a href="/tools">{t("home.view_full_directory", undefined, "View full directory")}</a>
         </div>
         <div className="tool-grid">
           {latestTools.map((tool) => (
@@ -157,10 +156,10 @@ export function HomePageContent({
           )}
         </p>
         <div className="chip-row">
-          <Link className="chip-link" href="/seo-tools/meta-tag-generator">SEO launch tasks</Link>
-          <Link className="chip-link" href="/image-tools/background-remover">Creator asset tasks</Link>
-          <Link className="chip-link" href="/productivity-tools/bank-statement-normalizer-expense-intelligence">Money clarity tasks</Link>
-          <Link className="chip-link" href="/productivity-tools/job-application-kit-builder">Career prep tasks</Link>
+          <a className="chip-link" href="/seo-tools/meta-tag-generator">SEO launch tasks</a>
+          <a className="chip-link" href="/image-tools/background-remover">Creator asset tasks</a>
+          <a className="chip-link" href="/productivity-tools/bank-statement-normalizer-expense-intelligence">Money clarity tasks</a>
+          <a className="chip-link" href="/productivity-tools/job-application-kit-builder">Career prep tasks</a>
         </div>
       </section>
 
@@ -174,18 +173,18 @@ export function HomePageContent({
           )}
         </p>
         <div className="button-row">
-          <Link className="action-button secondary" href="/about">
+          <a className="action-button secondary" href="/about">
             {t("nav.about", undefined, "About")}
-          </Link>
-          <Link className="action-button secondary" href="/contact">
+          </a>
+          <a className="action-button secondary" href="/contact">
             {t("nav.contact", undefined, "Contact")}
-          </Link>
-          <Link className="action-button secondary" href="/privacy">
+          </a>
+          <a className="action-button secondary" href="/privacy">
             {t("footer.privacy", undefined, "Privacy")}
-          </Link>
-          <Link className="action-button secondary" href="/terms">
+          </a>
+          <a className="action-button secondary" href="/terms">
             {t("footer.terms", undefined, "Terms")}
-          </Link>
+          </a>
         </div>
       </section>
     </div>
