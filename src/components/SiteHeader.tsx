@@ -240,9 +240,9 @@ export function SiteHeader() {
                   <span>{t("nav.all_tools", undefined, "All Tools")}</span>
                 </Link>
                 {categories.map((category) => (
-                  <a key={category.slug} href={`/${category.slug}`}>
+                  <Link key={category.slug} href={`/${category.slug}`}>
                     <span>{t(`category.${category.slug}.title`, undefined, category.title)}</span>
-                  </a>
+                  </Link>
                 ))}
               </nav>
               {showDesktopNavArrow ? (
@@ -286,14 +286,14 @@ export function SiteHeader() {
           <span>{t("nav.tools", undefined, "Tools")}</span>
         </Link>
 
-        <a
+        <Link
           href={recentHref}
           className={`mobile-quick-link mobile-quick-link-recent ${recentActive ? "mobile-quick-link-active" : ""}`}
           aria-current={recentActive ? "page" : undefined}
         >
           <History size={17} />
           <span>{recentLabel}</span>
-        </a>
+        </Link>
 
         <div className="mobile-quick-drawer">
           <button
@@ -315,7 +315,7 @@ export function SiteHeader() {
                 </div>
                 <div className="mobile-quick-grid">
                   {categories.map((category) => (
-                    <a
+                    <Link
                       key={`quick-${category.slug}`}
                       href={`/${category.slug}`}
                       aria-current={
@@ -329,7 +329,7 @@ export function SiteHeader() {
                     >
                       <CategoryIcon category={category.slug} size={14} />
                       <span>{t(`category.${category.slug}.title`, undefined, category.title)}</span>
-                    </a>
+                    </Link>
                   ))}
                 </div>
                 <Link

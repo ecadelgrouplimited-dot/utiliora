@@ -171,6 +171,18 @@ export function countCharacters(value: string, includeSpaces: boolean): number {
   return includeSpaces ? value.length : value.replace(/\s+/g, "").length;
 }
 
+export function countSentences(value: string): number {
+  const trimmed = value.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/[.!?]+(?:\s|$)/).filter((part) => part.trim().length > 0).length;
+}
+
+export function estimateReadingMinutes(value: string | number, wordsPerMinute = 200): number {
+  const words = typeof value === "number" ? value : countWords(value);
+  if (words <= 0) return 0;
+  return Math.max(1, Math.ceil(words / wordsPerMinute));
+}
+
 export function keywordDensity(text: string, topN = 8, options: KeywordDensityOptions = {}): DensityRow[] {
   const nGram = options.nGram ?? 1;
   const minLength = options.minLength ?? 3;

@@ -2652,3 +2652,210 @@ textarea {
     justify-items: start;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Tool page UX pass (Nov 2026): compact hero, inputs + sticky results layout,
+ * collapsible secondary panels, one-tap copy on result rows.
+ * ------------------------------------------------------------------------- */
+.tool-hero-badges {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.tool-hero-badges li::before {
+  content: "✓";
+  margin-right: 0.35rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .tool-hero {
+    padding: 0.9rem 1rem;
+  }
+
+  .tool-hero h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-hero p {
+    font-size: 0.95rem;
+  }
+
+  .tool-surface {
+    padding: 0.9rem;
+  }
+}
+
+/* Calculator: inputs and results side by side on wide screens */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.calc-inputs > .field-grid {
+  margin-top: 0.6rem;
+}
+
+.calc-results {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.85rem;
+  align-self: start;
+}
+
+.calc-results-title {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.calc-results .result-list {
+  margin-top: 0.6rem;
+}
+
+.calc-results .result-row:first-child {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-soft));
+}
+
+.calc-results .result-row:first-child strong {
+  font-size: 1.45rem;
+}
+
+@media (min-width: 980px) {
+  .calc-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .calc-results {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+}
+
+/* Collapsible secondary panels */
+.tool-more {
+  margin-top: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.2rem 0.85rem;
+}
+
+.tool-more[open] {
+  padding-bottom: 0.85rem;
+}
+
+.tool-more > summary,
+.session-panel > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  font-weight: 600;
+}
+
+.tool-more > summary::-webkit-details-marker,
+.session-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-more > summary::before,
+.session-panel > summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.tool-more[open] > summary::before,
+.session-panel[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.session-panel {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.session-panel[open] {
+  padding-bottom: 0.7rem;
+}
+
+.session-summary-label {
+  font-size: 0.92rem;
+}
+
+.session-summary-value {
+  font-weight: 400;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-summary-value::before {
+  content: "· ";
+}
+
+/* One-tap copy on result rows */
+.result-row {
+  position: relative;
+  padding-right: 2.6rem;
+}
+
+.result-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.result-copy:hover,
+.result-copy:focus-visible {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  /* Primary actions stay full width; secondary actions pair up two per row. */
+  .button-row .action-button.secondary {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 0;
+    font-size: 0.9rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

@@ -5,6 +5,7 @@ import { getAffiliateOfferForTool } from "@/lib/affiliates";
 import { getCategory } from "@/lib/categories";
 import { absoluteUrl, ogImages, SITE_NAME } from "@/lib/site";
 import { buildToolFaqWithArticle, getToolArticle } from "@/lib/tool-articles";
+import { buildToolGuidance } from "@/lib/tool-content";
 import { getAllTools, getRelatedTools, getToolByCategoryAndSlug } from "@/lib/tools";
 import { UnitPairPageContent } from "@/components/pages/UnitPairPageContent";
 import {
@@ -104,14 +105,17 @@ function buildJsonLd(
   categorySlug: string,
   toolSlug: string,
   faq: Array<{ question: string; answer: string }>,
+  steps?: string[],
 ) {
   const url = absoluteUrl(`/${categorySlug}/${toolSlug}`);
   const softwareApplication = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: toolTitle,
     applicationCategory: categoryTitle,
-    operatingSystem: "Web browser",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript. Runs locally in modern browsers.",
+    isAccessibleForFree: true,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -159,6 +163,22 @@ function buildJsonLd(
     })),
   };
 
+  if (steps && steps.length > 0) {
+    const howTo = {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `How to use ${toolTitle}`,
+      description,
+      step: steps.map((stepText, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: `Step ${idx + 1}`,
+        text: stepText,
+      })),
+    };
+    return [softwareApplication, breadcrumb, faqPage, howTo];
+  }
+
   return [softwareApplication, breadcrumb, faqPage];
 }
 
@@ -188,6 +208,7 @@ export default async function ToolPage({ params: paramsPromise }: ToolPageProps)
   const relatedTools = getRelatedTools(tool);
   const affiliateOffer = getAffiliateOfferForTool(tool);
   const article = getToolArticle(tool);
+  const guidance = buildToolGuidance(tool);
   const categoryTitle = category?.title ?? "Utility Tool";
   const jsonLd = buildJsonLd(
     tool.title,
@@ -196,6 +217,7 @@ export default async function ToolPage({ params: paramsPromise }: ToolPageProps)
     tool.category,
     tool.slug,
     buildToolFaqWithArticle(tool, article),
+    guidance.steps,
   );
 
   return (

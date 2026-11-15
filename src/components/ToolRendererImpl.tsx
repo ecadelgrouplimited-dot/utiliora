@@ -42,6 +42,7 @@ const BarcodeGeneratorTool = dynamic(() => import("@/components/tools/BarcodeGen
 const Base64Tool = dynamic(() => import("@/components/tools/Base64Tool").then((m) => m.Base64Tool), { loading: ToolLoading });
 const BusinessCardsDesignerTool = dynamic(() => import("@/components/tools/BusinessCardsDesignerTool").then((m) => m.BusinessCardsDesignerTool), { loading: ToolLoading });
 const CalculatorTool = dynamic(() => import("@/components/tools/CalculatorTool").then((m) => m.CalculatorTool), { loading: ToolLoading });
+const CaseConverterTool = dynamic(() => import("@/components/tools/CaseConverterTool").then((m) => m.CaseConverterTool), { loading: ToolLoading });
 const CharacterCounterTool = dynamic(() => import("@/components/tools/CharacterCounterTool").then((m) => m.CharacterCounterTool), { loading: ToolLoading });
 const ColorPickerTool = dynamic(() => import("@/components/tools/ColorPickerTool").then((m) => m.ColorPickerTool), { loading: ToolLoading });
 const CronGeneratorTool = dynamic(() => import("@/components/tools/CronGeneratorTool").then((m) => m.CronGeneratorTool), { loading: ToolLoading });
@@ -51,6 +52,7 @@ const DnsPropagationCheckerTool = dynamic(() => import("@/components/tools/DnsPr
 const DocumentCompareRedlineTool = dynamic(() => import("@/components/tools/DocumentCompareRedlineTool").then((m) => m.DocumentCompareRedlineTool), { loading: ToolLoading });
 const DocumentTranslatorTool = dynamic(() => import("@/components/tools/DocumentTranslatorTool").then((m) => m.DocumentTranslatorTool), { loading: ToolLoading });
 const FaqSchemaGeneratorTool = dynamic(() => import("@/components/tools/FaqSchemaGeneratorTool").then((m) => m.FaqSchemaGeneratorTool), { loading: ToolLoading });
+const HashGeneratorTool = dynamic(() => import("@/components/tools/HashGeneratorTool").then((m) => m.HashGeneratorTool), { loading: ToolLoading });
 const HexRgbConverterTool = dynamic(() => import("@/components/tools/HexRgbConverterTool").then((m) => m.HexRgbConverterTool), { loading: ToolLoading });
 const HtmlBeautifierTool = dynamic(() => import("@/components/tools/HtmlBeautifierTool").then((m) => m.HtmlBeautifierTool), { loading: ToolLoading });
 const HttpStatusCheckerTool = dynamic(() => import("@/components/tools/HttpStatusCheckerTool").then((m) => m.HttpStatusCheckerTool), { loading: ToolLoading });
@@ -62,7 +64,9 @@ const InternetSpeedTestTool = dynamic(() => import("@/components/tools/InternetS
 const InvoiceGeneratorTool = dynamic(() => import("@/components/tools/InvoiceGeneratorTool").then((m) => m.InvoiceGeneratorTool), { loading: ToolLoading });
 const IpAddressCheckerTool = dynamic(() => import("@/components/tools/IpAddressCheckerTool").then((m) => m.IpAddressCheckerTool), { loading: ToolLoading });
 const JobApplicationKitBuilderTool = dynamic(() => import("@/components/tools/JobApplicationKitBuilderTool").then((m) => m.JobApplicationKitBuilderTool), { loading: ToolLoading });
+const JsonCsvConverterTool = dynamic(() => import("@/components/tools/JsonCsvConverterTool").then((m) => m.JsonCsvConverterTool), { loading: ToolLoading });
 const JsonFormatterTool = dynamic(() => import("@/components/tools/JsonFormatterTool").then((m) => m.JsonFormatterTool), { loading: ToolLoading });
+const JwtDecoderTool = dynamic(() => import("@/components/tools/JwtDecoderTool").then((m) => m.JwtDecoderTool), { loading: ToolLoading });
 const KeywordCannibalizationCheckerTool = dynamic(() => import("@/components/tools/KeywordCannibalizationCheckerTool").then((m) => m.KeywordCannibalizationCheckerTool), { loading: ToolLoading });
 const KeywordClusteringTool = dynamic(() => import("@/components/tools/KeywordClusteringTool").then((m) => m.KeywordClusteringTool), { loading: ToolLoading });
 const KeywordDensityTool = dynamic(() => import("@/components/tools/KeywordDensityTool").then((m) => m.KeywordDensityTool), { loading: ToolLoading });
@@ -92,6 +96,7 @@ const ProgrammaticMetaDescriptionGeneratorTool = dynamic(() => import("@/compone
 const QrCodeGeneratorTool = dynamic(() => import("@/components/tools/QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool), { loading: ToolLoading });
 const ReadabilityGradeCheckerTool = dynamic(() => import("@/components/tools/ReadabilityGradeCheckerTool").then((m) => m.ReadabilityGradeCheckerTool), { loading: ToolLoading });
 const ReceiptInvoiceExtractorTool = dynamic(() => import("@/components/tools/ReceiptInvoiceExtractorTool").then((m) => m.ReceiptInvoiceExtractorTool), { loading: ToolLoading });
+const RegexTesterTool = dynamic(() => import("@/components/tools/RegexTesterTool").then((m) => m.RegexTesterTool), { loading: ToolLoading });
 const RemittanceFxComparatorTool = dynamic(() => import("@/components/tools/RemittanceFxComparatorTool").then((m) => m.RemittanceFxComparatorTool), { loading: ToolLoading });
 const ResumeBuilderTool = dynamic(() => import("@/components/tools/ResumeBuilderTool").then((m) => m.ResumeBuilderTool), { loading: ToolLoading });
 const ResumeCheckerTool = dynamic(() => import("@/components/tools/ResumeCheckerTool").then((m) => m.ResumeCheckerTool), { loading: ToolLoading });
@@ -100,6 +105,7 @@ const ScamShieldTool = dynamic(() => import("@/components/tools/ScamShieldTool")
 const SlugGeneratorTool = dynamic(() => import("@/components/tools/SlugGeneratorTool").then((m) => m.SlugGeneratorTool), { loading: ToolLoading });
 const SslCheckerTool = dynamic(() => import("@/components/tools/SslCheckerTool").then((m) => m.SslCheckerTool), { loading: ToolLoading });
 const StructuredDataValidatorTool = dynamic(() => import("@/components/tools/StructuredDataValidatorTool").then((m) => m.StructuredDataValidatorTool), { loading: ToolLoading });
+const SvgToPngTool = dynamic(() => import("@/components/tools/SvgToPngTool").then((m) => m.SvgToPngTool), { loading: ToolLoading });
 const TextTranslatorTool = dynamic(() => import("@/components/tools/TextTranslatorTool").then((m) => m.TextTranslatorTool), { loading: ToolLoading });
 const TimeZoneConverterTool = dynamic(() => import("@/components/tools/TimeZoneConverterTool").then((m) => m.TimeZoneConverterTool), { loading: ToolLoading });
 const TimestampConverterTool = dynamic(() => import("@/components/tools/TimestampConverterTool").then((m) => m.TimestampConverterTool), { loading: ToolLoading });
@@ -178,6 +184,8 @@ function TextTool({ id }: { id: TextToolId }) {
       return <PasswordGeneratorTool />;
     case "lorem-ipsum-generator":
       return <LoremIpsumTool />;
+    case "case-converter":
+      return <CaseConverterTool />;
     default:
       return <p>Text tool unavailable.</p>;
   }
@@ -189,6 +197,14 @@ function DeveloperTool({ id }: { id: DeveloperToolId }) {
       return <AccessibilityAuditorTool />;
     case "scam-shield":
       return <ScamShieldTool />;
+    case "jwt-decoder":
+      return <JwtDecoderTool />;
+    case "regex-tester":
+      return <RegexTesterTool />;
+    case "hash-generator":
+      return <HashGeneratorTool />;
+    case "json-csv-converter":
+      return <JsonCsvConverterTool />;
     case "uuid-generator":
       return <UuidGeneratorTool />;
     case "url-encoder-decoder":
@@ -247,6 +263,12 @@ function ImageTool({ id }: { id: ImageToolId }) {
       return <ImageTransformTool mode="jpg-to-png" incomingFile={incomingFile} />;
     case "png-to-webp":
       return <ImageTransformTool mode="png-to-webp" incomingFile={incomingFile} />;
+    case "webp-to-png":
+      return <ImageTransformTool mode="webp-to-png" incomingFile={incomingFile} />;
+    case "webp-to-jpg":
+      return <ImageTransformTool mode="webp-to-jpg" incomingFile={incomingFile} />;
+    case "svg-to-png":
+      return <SvgToPngTool />;
     case "image-cropper":
       return <ImageCropperTool incomingFile={incomingFile} />;
     case "barcode-generator":

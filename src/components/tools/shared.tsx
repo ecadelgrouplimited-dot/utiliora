@@ -8,9 +8,12 @@ import {
   useState,
 } from "react";
 import {
+  Check,
+  Copy,
   Plus,
   type LucideIcon,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import {
   type ResultRow,
 } from "@/lib/calculations";
@@ -33,15 +36,44 @@ export interface ToolRendererProps {
 }
 
 export function ResultList({ rows }: { rows: ResultRow[] }) {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!copiedKey) return;
+    const timer = window.setTimeout(() => setCopiedKey(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [copiedKey]);
+
   return (
     <div className="result-list" aria-live="polite">
-      {rows.map((row) => (
-        <div key={`${row.label}-${row.value}`} className="result-row">
-          <span>{row.label}</span>
-          <strong>{row.value}</strong>
-          {row.hint ? <small>{row.hint}</small> : null}
-        </div>
-      ))}
+      {rows.map((row) => {
+        const key = `${row.label}-${row.value}`;
+        const copied = copiedKey === key;
+        return (
+          <div key={key} className="result-row">
+            <span>{row.label}</span>
+            <strong>{row.value}</strong>
+            {row.hint ? <small>{row.hint}</small> : null}
+            {row.value ? (
+              <button
+                type="button"
+                className="result-copy"
+                aria-label={copied ? `Copied ${row.label}` : `Copy ${row.label}`}
+                title={copied ? "Copied" : "Copy"}
+                onClick={async () => {
+                  const ok = await copyTextToClipboard(String(row.value));
+                  if (ok) {
+                    setCopiedKey(key);
+                    trackEvent("result_row_copy", { label: row.label });
+                  }
+                }}
+              >
+                {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
+              </button>
+            ) : null}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -320,6 +352,9 @@ export const IMAGE_TOOL_ROUTE_SLUGS: Record<ImageToolId, string> = {
   "image-compressor": "image-compressor",
   "jpg-to-png": "jpg-to-png-converter",
   "png-to-webp": "png-to-webp-converter",
+  "webp-to-png": "webp-to-png-converter",
+  "webp-to-jpg": "webp-to-jpg-converter",
+  "svg-to-png": "svg-to-png-converter",
   "image-cropper": "image-cropper",
   "barcode-generator": "barcode-generator",
   "image-to-pdf": "image-to-pdf-converter",
@@ -341,6 +376,9 @@ export const IMAGE_TOOL_LABELS: Record<ImageToolId, string> = {
   "image-compressor": "Image Compressor",
   "jpg-to-png": "JPG -> PNG",
   "png-to-webp": "PNG -> WebP",
+  "webp-to-png": "WebP -> PNG",
+  "webp-to-jpg": "WebP -> JPG",
+  "svg-to-png": "SVG -> PNG",
   "image-cropper": "Image Cropper",
   "barcode-generator": "Barcode Generator",
   "image-to-pdf": "Image -> PDF",
@@ -359,6 +397,9 @@ export const IMAGE_WORKFLOW_TARGET_OPTIONS: Partial<Record<ImageToolId, ImageToo
   "image-compressor": ["background-remover", "png-to-webp", "image-cropper", "image-to-pdf", "image-resizer", "jpg-to-png"],
   "jpg-to-png": ["background-remover", "png-to-webp", "image-cropper", "image-to-pdf", "image-compressor", "image-resizer"],
   "png-to-webp": ["background-remover", "image-compressor", "image-cropper", "image-to-pdf", "image-resizer", "jpg-to-png"],
+  "webp-to-png": ["background-remover", "image-cropper", "image-resizer", "image-compressor", "image-to-pdf"],
+  "webp-to-jpg": ["image-cropper", "image-resizer", "image-compressor", "image-to-pdf"],
+  "svg-to-png": ["image-resizer", "image-compressor", "png-to-webp", "image-to-pdf"],
   "image-cropper": ["background-remover", "image-compressor", "png-to-webp", "image-to-pdf", "image-resizer", "jpg-to-png"],
   "pdf-to-jpg": ["image-cropper", "image-compressor", "png-to-webp", "image-resizer", "image-to-pdf"],
 };
@@ -870,9 +911,13 @@ export function ToolSessionControls({
   }, [sessionLabel]);
 
   return (
-    <div className="mini-panel session-panel">
+    <details className="mini-panel session-panel">
+      <summary>
+        <span className="session-summary-label">{t("tool.session.title", undefined, "Workspace session")}</span>
+        <span className="session-summary-value">{sessionLabel}</span>
+      </summary>
       <div className="panel-head">
-        <h3>{t("tool.session.title", undefined, "Workspace session")}</h3>
+        <p className="supporting-text">Keep separate saved copies of this tool&apos;s inputs on this device.</p>
         <button className="action-button secondary" type="button" onClick={onCreateSession}>
           <Plus size={15} />
           {t("tool.session.new", undefined, "New session")}
@@ -906,7 +951,7 @@ export function ToolSessionControls({
         </label>
       </div>
       {description ? <p className="supporting-text">{description}</p> : null}
-    </div>
+    </details>
   );
 }
 

@@ -644,6 +644,246 @@ const calculatorFields: Record<CalculatorId, CalculatorField[]> = {
     },
     { name: "desiredProfitPercent", label: "Desired profit (%)", defaultValue: "20", min: 0, step: 1, type: "number" },
   ],
+  "percentage-calculator": [
+    {
+      name: "percent",
+      label: "Percentage (%)",
+      defaultValue: "20",
+      step: 0.1,
+      type: "number",
+      helper: "Used for X% of Y, +X% / −X% change, and reverse percentage.",
+    },
+    {
+      name: "baseValue",
+      label: "Base value (Y)",
+      defaultValue: "250",
+      step: 1,
+      type: "number",
+      helper: "The whole or starting number you are taking a percentage of.",
+    },
+    {
+      name: "fromValue",
+      label: "First / starting value (X)",
+      defaultValue: "120",
+      step: 1,
+      type: "number",
+      helper: "Used for 'X is what % of Y' and '% change from X to Z'.",
+    },
+    {
+      name: "toValue",
+      label: "Second / ending value (Z)",
+      defaultValue: "156",
+      step: 1,
+      type: "number",
+      helper: "Used for percentage increase/decrease and percentage difference.",
+    },
+  ],
+  "discount-calculator": [
+    {
+      name: "originalPrice",
+      label: "Original price per item (USD)",
+      defaultValue: "120",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "discountPercent",
+      label: "Primary discount (%)",
+      defaultValue: "25",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "extraDiscountPercent",
+      label: "Stacked / extra coupon (%)",
+      defaultValue: "10",
+      min: 0,
+      step: 1,
+      type: "number",
+      helper: "Applied after the first discount (e.g. 'extra 10% off sale items').",
+    },
+    {
+      name: "flatCoupon",
+      label: "Flat promo code off (USD)",
+      defaultValue: "0",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "salesTaxPercent",
+      label: "Sales tax (%)",
+      defaultValue: "7.5",
+      min: 0,
+      step: 0.1,
+      type: "number",
+    },
+    {
+      name: "quantity",
+      label: "Quantity",
+      defaultValue: "1",
+      min: 1,
+      step: 1,
+      type: "number",
+    },
+  ],
+  "tip-calculator": [
+    {
+      name: "billAmount",
+      label: "Bill subtotal (USD)",
+      defaultValue: "85",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "tipPercent",
+      label: "Tip percentage (%)",
+      defaultValue: "18",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "taxPercent",
+      label: "Sales tax (%)",
+      defaultValue: "8",
+      min: 0,
+      step: 0.1,
+      type: "number",
+    },
+    {
+      name: "splitCount",
+      label: "Number of people splitting",
+      defaultValue: "2",
+      min: 1,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "tipOnTax",
+      label: "Tip calculation basis",
+      defaultValue: "no",
+      type: "select",
+      options: [
+        { label: "Pre-tax subtotal (Recommended)", value: "no" },
+        { label: "Post-tax total", value: "yes" },
+      ],
+    },
+  ],
+  "gpa-calculator": [
+    {
+      name: "currentGpa",
+      label: "Current cumulative GPA",
+      defaultValue: "3.4",
+      min: 0,
+      step: 0.01,
+      type: "number",
+      helper: "Enter 0 if this is your first semester.",
+    },
+    {
+      name: "currentCredits",
+      label: "Completed credits so far",
+      defaultValue: "60",
+      min: 0,
+      step: 1,
+      type: "number",
+    },
+    {
+      name: "course1Grade",
+      label: "Course 1 grade",
+      defaultValue: "4.0",
+      type: "select",
+      options: [
+        { label: "A / A+ (4.0)", value: "4.0" },
+        { label: "A- (3.7)", value: "3.7" },
+        { label: "B+ (3.3)", value: "3.3" },
+        { label: "B (3.0)", value: "3.0" },
+        { label: "B- (2.7)", value: "2.7" },
+        { label: "C+ (2.3)", value: "2.3" },
+        { label: "C (2.0)", value: "2.0" },
+        { label: "C- (1.7)", value: "1.7" },
+        { label: "D (1.0)", value: "1.0" },
+        { label: "F (0.0)", value: "0.0" },
+      ],
+    },
+    { name: "course1Credits", label: "Course 1 credits", defaultValue: "4", min: 0, step: 1, type: "number" },
+    {
+      name: "course2Grade",
+      label: "Course 2 grade",
+      defaultValue: "3.7",
+      type: "select",
+      options: [
+        { label: "A / A+ (4.0)", value: "4.0" },
+        { label: "A- (3.7)", value: "3.7" },
+        { label: "B+ (3.3)", value: "3.3" },
+        { label: "B (3.0)", value: "3.0" },
+        { label: "B- (2.7)", value: "2.7" },
+        { label: "C+ (2.3)", value: "2.3" },
+        { label: "C (2.0)", value: "2.0" },
+        { label: "C- (1.7)", value: "1.7" },
+        { label: "D (1.0)", value: "1.0" },
+        { label: "F (0.0)", value: "0.0" },
+      ],
+    },
+    { name: "course2Credits", label: "Course 2 credits", defaultValue: "3", min: 0, step: 1, type: "number" },
+    {
+      name: "course3Grade",
+      label: "Course 3 grade",
+      defaultValue: "3.3",
+      type: "select",
+      options: [
+        { label: "A / A+ (4.0)", value: "4.0" },
+        { label: "A- (3.7)", value: "3.7" },
+        { label: "B+ (3.3)", value: "3.3" },
+        { label: "B (3.0)", value: "3.0" },
+        { label: "B- (2.7)", value: "2.7" },
+        { label: "C+ (2.3)", value: "2.3" },
+        { label: "C (2.0)", value: "2.0" },
+        { label: "C- (1.7)", value: "1.7" },
+        { label: "D (1.0)", value: "1.0" },
+        { label: "F (0.0)", value: "0.0" },
+      ],
+    },
+    { name: "course3Credits", label: "Course 3 credits", defaultValue: "3", min: 0, step: 1, type: "number" },
+    {
+      name: "course4Grade",
+      label: "Course 4 grade",
+      defaultValue: "4.0",
+      type: "select",
+      options: [
+        { label: "A / A+ (4.0)", value: "4.0" },
+        { label: "A- (3.7)", value: "3.7" },
+        { label: "B+ (3.3)", value: "3.3" },
+        { label: "B (3.0)", value: "3.0" },
+        { label: "B- (2.7)", value: "2.7" },
+        { label: "C+ (2.3)", value: "2.3" },
+        { label: "C (2.0)", value: "2.0" },
+        { label: "C- (1.7)", value: "1.7" },
+        { label: "D (1.0)", value: "1.0" },
+        { label: "F (0.0)", value: "0.0" },
+      ],
+    },
+    { name: "course4Credits", label: "Course 4 credits", defaultValue: "3", min: 0, step: 1, type: "number" },
+    {
+      name: "targetGpa",
+      label: "Target cumulative GPA goal",
+      defaultValue: "3.6",
+      min: 0,
+      step: 0.05,
+      type: "number",
+    },
+    {
+      name: "futureCredits",
+      label: "Future credits to reach target",
+      defaultValue: "15",
+      min: 1,
+      step: 1,
+      type: "number",
+    },
+  ],
 };
 
 interface CalculatorPreset {
@@ -679,6 +919,10 @@ const calculatorSubtitles: Record<CalculatorId, string> = {
   "break-even-calculator": "See units and revenue needed to cover fixed and variable costs.",
   "startup-cost-estimator": "Forecast startup capital requirements with runway and contingency.",
   "freelance-rate-calculator": "Set hourly/day rates aligned with income and profit goals.",
+  "percentage-calculator": "Calculate X% of Y, what percent X is of Y, percentage change, and reverse percentages in one view.",
+  "discount-calculator": "Calculate sale price, stacked discounts, promo codes, tax, and exact savings.",
+  "tip-calculator": "Calculate tip amounts, pre-tax vs post-tax gratuities, and per-person bill splits.",
+  "gpa-calculator": "Calculate semester GPA, cumulative GPA, and required future grades to hit your target GPA.",
 };
 
 const calculatorPresets: Record<CalculatorId, CalculatorPreset[]> = {
@@ -980,6 +1224,62 @@ const calculatorPresets: Record<CalculatorId, CalculatorPreset[]> = {
       values: { targetMonthlyIncome: "3000", monthlyExpenses: "1100", billableHoursPerMonth: "45", desiredProfitPercent: "20" },
     },
   ],
+  "percentage-calculator": [
+    { label: "20% of 250", values: { percent: "20", baseValue: "250", fromValue: "50", toValue: "300" } },
+    { label: "15% tax/tip on 80", values: { percent: "15", baseValue: "80", fromValue: "80", toValue: "92" } },
+    { label: "Price jump 120 → 156", values: { percent: "30", baseValue: "120", fromValue: "120", toValue: "156" } },
+  ],
+  "discount-calculator": [
+    {
+      label: "25% off + 10% stacked",
+      values: { originalPrice: "120", discountPercent: "25", extraDiscountPercent: "10", flatCoupon: "0", salesTaxPercent: "7.5", quantity: "1" },
+    },
+    {
+      label: "Black Friday 40% off",
+      values: { originalPrice: "250", discountPercent: "40", extraDiscountPercent: "0", flatCoupon: "15", salesTaxPercent: "8", quantity: "1" },
+    },
+  ],
+  "tip-calculator": [
+    { label: "Dinner for 2 (18%)", values: { billAmount: "85", tipPercent: "18", taxPercent: "8", splitCount: "2", tipOnTax: "no" } },
+    { label: "Group of 4 (20%)", values: { billAmount: "180", tipPercent: "20", taxPercent: "8.5", splitCount: "4", tipOnTax: "no" } },
+    { label: "Quick lunch (15%)", values: { billAmount: "32", tipPercent: "15", taxPercent: "7", splitCount: "1", tipOnTax: "no" } },
+  ],
+  "gpa-calculator": [
+    {
+      label: "Dean's List push",
+      values: {
+        currentGpa: "3.45",
+        currentCredits: "60",
+        course1Grade: "4.0",
+        course1Credits: "4",
+        course2Grade: "4.0",
+        course2Credits: "3",
+        course3Grade: "3.7",
+        course3Credits: "3",
+        course4Grade: "3.7",
+        course4Credits: "3",
+        targetGpa: "3.6",
+        futureCredits: "15",
+      },
+    },
+    {
+      label: "First-year student",
+      values: {
+        currentGpa: "0",
+        currentCredits: "0",
+        course1Grade: "3.7",
+        course1Credits: "4",
+        course2Grade: "3.3",
+        course2Credits: "4",
+        course3Grade: "4.0",
+        course3Credits: "3",
+        course4Grade: "3.0",
+        course4Credits: "3",
+        targetGpa: "3.5",
+        futureCredits: "15",
+      },
+    },
+  ],
 };
 
 const CALCULATORS_WITH_DISPLAY_CURRENCY = new Set<CalculatorId>([
@@ -998,6 +1298,8 @@ const CALCULATORS_WITH_DISPLAY_CURRENCY = new Set<CalculatorId>([
   "profit-margin-calculator",
   "markup-calculator",
   "vat-calculator",
+  "discount-calculator",
+  "tip-calculator",
   "savings-goal-calculator",
   "break-even-calculator",
   "startup-cost-estimator",
@@ -1647,6 +1949,13 @@ function buildSmartActionPlan(
   ];
 }
 
+function humanizeCalculatorId(value: string): string {
+  return value
+    .split("-")
+    .map((word) => (word === "emi" || word === "roi" || word === "vat" || word === "bmi" ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
 export function CalculatorTool({ id }: { id: CalculatorId }) {
   const toolSession = useToolSession({
     toolKey: `calculator-${id}`,
@@ -1674,7 +1983,7 @@ export function CalculatorTool({ id }: { id: CalculatorId }) {
   const [values, setValues] = useState<Record<string, string>>(defaultValues);
   const [selectedCurrency, setSelectedCurrency] = useState("USD");
   const [currencyOptions, setCurrencyOptions] = useState<CurrencyOption[]>(INVOICE_LOCAL_CURRENCIES);
-  const [currencySource, setCurrencySource] = useState("local-fallback");
+  const [, setCurrencySource] = useState("local-fallback");
   const [resultRows, setResultRows] = useState<ResultRow[]>(runCalculator(id, defaultValues, { currency: "USD" }));
   const [autoCalculate, setAutoCalculate] = useState(true);
   const [copyStatus, setCopyStatus] = useState("");
@@ -2383,346 +2692,184 @@ export function CalculatorTool({ id }: { id: CalculatorId }) {
   return (
     <section className="tool-surface">
       <ToolHeading icon={Calculator} title="Calculator workspace" subtitle={calculatorSubtitles[id]} />
-      <ToolSessionControls
-        sessionId={toolSession.sessionId}
-        sessionLabel={toolSession.sessionLabel}
-        sessions={toolSession.sessions}
-        description="Each calculator workspace session is saved locally and linked to this calculator route."
-        onSelectSession={(nextSessionId) => {
-          toolSession.selectSession(nextSessionId);
-          setCopyStatus("Switched calculator workspace session.");
-        }}
-        onCreateSession={() => {
-          toolSession.createSession();
-          setCopyStatus("Created a new calculator workspace session.");
-        }}
-        onRenameSession={(nextLabel) => toolSession.renameSession(nextLabel)}
-      />
-
-      {presets.length > 0 ? (
-        <div className="preset-row">
-          <span className="supporting-text">Quick presets:</span>
-          {presets.map((preset) => (
-            <button
-              key={preset.label}
-              className="chip-button"
-              type="button"
-              onClick={() => {
-                const nextValues = { ...values, ...preset.values };
-                setValues(nextValues);
-                setCopyStatus(`Applied preset: ${preset.label}`);
-                if (!autoCalculate) {
-                  calculate("preset", nextValues);
-                }
-              }}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      {isFinanceCalculator && activeFinanceProfile ? (
+      {isCurrencyConverter ? (
         <div className="mini-panel">
           <div className="panel-head">
-            <h3>Reusable finance profile</h3>
-            <button className="action-button secondary" type="button" onClick={applyFinanceProfile}>
-              <Sparkles size={15} />
-              Apply profile
-            </button>
+            <h3>Currency rates</h3>
+            <div className="button-row">
+              <button className="action-button secondary" type="button" onClick={swapConverterCurrencies}>
+                <RefreshCw size={15} />
+                Swap
+              </button>
+              <button className="action-button secondary" type="button" onClick={() => void fetchLiveExchangeRate()}>
+                <MonitorUp size={15} />
+                Fetch live rate
+              </button>
+            </div>
           </div>
-          <div className="field-grid">
-            <label className="field">
-              <span>Profile</span>
-              <select value={selectedFinanceProfileId} onChange={(event) => setSelectedFinanceProfileId(event.target.value)}>
-                {FINANCE_PROFILE_PRESETS.map((profile) => (
-                  <option key={profile.id} value={profile.id}>
-                    {profile.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <p className="supporting-text">{activeFinanceProfile.description}</p>
-        </div>
-      ) : null}
-
-      {(supportsDisplayCurrency || isCurrencyConverter) ? (
-        <div className="mini-panel">
-          <div className="panel-head">
-            <h3>{isCurrencyConverter ? "Currency configuration" : "Display currency"}</h3>
-            {isCurrencyConverter ? (
-              <div className="button-row">
-                <button className="action-button secondary" type="button" onClick={swapConverterCurrencies}>
-                  <RefreshCw size={15} />
-                  Swap
-                </button>
-                <button className="action-button secondary" type="button" onClick={() => void fetchLiveExchangeRate()}>
-                  <MonitorUp size={15} />
-                  Fetch live rate
-                </button>
-              </div>
-            ) : null}
-          </div>
-          <div className="field-grid">
-            {supportsDisplayCurrency ? (
-              <label className="field">
-                <span>Result currency</span>
-                <select
-                  value={selectedCurrency}
-                  onChange={(event) => {
-                    const nextCurrency = sanitizeCalculatorCurrencyCode(event.target.value);
-                    setSelectedCurrency(nextCurrency);
-                    if (!autoCalculate) {
-                      setResultRows(runCalculator(id, values, { currency: nextCurrency }));
-                    }
-                  }}
-                >
-                  {currencySelectOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
-            {isCurrencyConverter ? (
-              <p className="supporting-text">
-                Source: {currencySource}. Loaded {formatNumericValue(currencyOptions.length)} currencies.
-                {rateMeta ? ` Last rate source: ${rateMeta.source} (${rateMeta.date}).` : ""}
-              </p>
-            ) : null}
-          </div>
-          {isCurrencyConverter && rateStatus ? <p className="supporting-text">{rateStatus}</p> : null}
-          {supportsDisplayCurrency ? (
-            <>
-              <p className="supporting-text">
-                Currency list source: {currencySource}. Loaded {formatNumericValue(currencyOptions.length)} options.
-              </p>
-              <p className="supporting-text">
-                Values stay the same, but all money outputs are shown in {selectedCurrency} for your region.
-              </p>
-            </>
+          {rateMeta ? (
+            <p className="supporting-text">
+              Last rate: {rateMeta.source} ({rateMeta.date}).
+            </p>
           ) : null}
+          {rateStatus ? <p className="supporting-text">{rateStatus}</p> : null}
         </div>
       ) : null}
 
-      <div className="field-grid">
-        {renderFields.map((field) => (
-          <label key={field.name} className="field">
-            <span>{supportsDisplayCurrency ? formatCalculatorFieldLabel(field, selectedCurrency) : field.label}</span>
-            {field.type === "select" ? (
-              <select
-                value={values[field.name] ?? field.defaultValue}
-                onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
+      <div className="calc-layout">
+        <div className="calc-inputs">
+        {presets.length > 0 ? (
+          <div className="preset-row">
+            <span className="supporting-text">Quick presets:</span>
+            {presets.map((preset) => (
+              <button
+                key={preset.label}
+                className="chip-button"
+                type="button"
+                onClick={() => {
+                  const nextValues = { ...values, ...preset.values };
+                  setValues(nextValues);
+                  setCopyStatus(`Applied preset: ${preset.label}`);
+                  if (!autoCalculate) {
+                    calculate("preset", nextValues);
+                  }
+                }}
               >
-                {field.options?.map((option) => (
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="field-grid">
+          {supportsDisplayCurrency ? (
+            <label className="field">
+              <span>Currency</span>
+              <select
+                value={selectedCurrency}
+                onChange={(event) => {
+                  const nextCurrency = sanitizeCalculatorCurrencyCode(event.target.value);
+                  setSelectedCurrency(nextCurrency);
+                  if (!autoCalculate) {
+                    setResultRows(runCalculator(id, values, { currency: nextCurrency }));
+                  }
+                }}
+              >
+                {currencySelectOptions.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>
                 ))}
-                {!field.options?.some((option) => option.value === (values[field.name] ?? field.defaultValue)) ? (
-                  <option value={values[field.name] ?? field.defaultValue}>{values[field.name] ?? field.defaultValue}</option>
-                ) : null}
               </select>
-            ) : (
-              <input
-                type={field.type === "date" ? "date" : field.type === "text" ? "text" : "number"}
-                min={field.type === "number" ? field.min : undefined}
-                step={field.type === "number" ? field.step : undefined}
-                value={values[field.name] ?? field.defaultValue}
-                onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
-              />
-            )}
-            {field.helper ? <small className="supporting-text">{field.helper}</small> : null}
-          </label>
-        ))}
-      </div>
-
-      <div className="button-row">
-        <button className="action-button" onClick={() => calculate("manual")} type="button">
-          Calculate
-        </button>
-        <button
-          className="action-button secondary"
-          type="button"
-          onClick={() => {
-            setValues(defaultValues);
-            setCopyStatus("Reset to default values.");
-            calculate("reset", defaultValues);
-          }}
-        >
-          <RefreshCw size={15} />
-          Reset
-        </button>
-        <button
-          className="action-button secondary"
-          type="button"
-          onClick={async () => {
-            const ok = await copyTextToClipboard(stringifyRows(resultRows));
-            setCopyStatus(ok ? "Results copied to clipboard." : "Nothing to copy.");
-          }}
-        >
-          <Copy size={15} />
-          Copy results
-        </button>
-        <button
-          className="action-button secondary"
-          type="button"
-          onClick={async () => {
-            const encoded = encodeBase64Url(
-              JSON.stringify({
-                values,
-                currency: selectedCurrency,
-                autoCalculate,
-              }),
-            );
-            const shareUrl = `${window.location.origin}${window.location.pathname}?state=${encoded}`;
-            const ok = await copyTextToClipboard(shareUrl);
-            setCopyStatus(ok ? "Share link copied." : "Could not copy share link.");
-            if (ok) {
-              trackEvent("calculator_share_link", { tool: id });
-            }
-          }}
-        >
-          <Link2 size={15} />
-          Copy share link
-        </button>
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={autoCalculate}
-            onChange={(event) => setAutoCalculate(event.target.checked)}
-          />
-          Auto-calculate
-        </label>
-      </div>
-      {copyStatus ? <p className="supporting-text">{copyStatus}</p> : null}
-
-      <ResultList rows={resultRows} />
-
-      <div className="mini-panel">
-        <div className="panel-head">
-          <h3>Goal tracker</h3>
-          <div className="button-row">
-            <button
-              className="action-button secondary"
-              type="button"
-              onClick={() => {
-                const parsedTarget = Number(goalTarget);
-                if (!goalMetricLabel || !Number.isFinite(parsedTarget)) {
-                  setCopyStatus("Choose a metric and a numeric goal target first.");
-                  return;
-                }
-                const nextGoal: CalculatorGoalConfig = {
-                  metricLabel: goalMetricLabel,
-                  target: parsedTarget,
-                  direction: goalDirection,
-                  lastReachedAt: null,
-                };
-                setGoalConfig(nextGoal);
-                setCopyStatus(`Goal saved for "${goalMetricLabel}".`);
-                trackEvent("calculator_goal_save", { tool: id, metric: goalMetricLabel, direction: goalDirection });
-              }}
-            >
-              Save goal
-            </button>
-            <button
-              className="action-button secondary"
-              type="button"
-              onClick={() => {
-                setGoalConfig(null);
-                setGoalTarget("");
-                setCopyStatus("Goal cleared.");
-              }}
-            >
-              Clear goal
-            </button>
-          </div>
+            </label>
+          ) : null}
+          {renderFields.map((field) => (
+            <label key={field.name} className="field">
+              <span>{supportsDisplayCurrency ? formatCalculatorFieldLabel(field, selectedCurrency) : field.label}</span>
+              {field.type === "select" ? (
+                <select
+                  value={values[field.name] ?? field.defaultValue}
+                  onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
+                >
+                  {field.options?.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                  {!field.options?.some((option) => option.value === (values[field.name] ?? field.defaultValue)) ? (
+                    <option value={values[field.name] ?? field.defaultValue}>{values[field.name] ?? field.defaultValue}</option>
+                  ) : null}
+                </select>
+              ) : (
+                <input
+                  type={field.type === "date" ? "date" : field.type === "text" ? "text" : "number"}
+                  min={field.type === "number" ? field.min : undefined}
+                  step={field.type === "number" ? field.step : undefined}
+                  value={values[field.name] ?? field.defaultValue}
+                  onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
+                />
+              )}
+              {field.helper ? <small className="supporting-text">{field.helper}</small> : null}
+            </label>
+          ))}
         </div>
-        <div className="field-grid">
-          <label className="field">
-            <span>Metric</span>
-            <select value={goalMetricLabel} onChange={(event) => setGoalMetricLabel(event.target.value)}>
-              {resultRows.map((row) => (
-                <option key={row.label} value={row.label}>
-                  {row.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>Target value</span>
-            <input type="number" value={goalTarget} onChange={(event) => setGoalTarget(event.target.value)} />
-          </label>
-          <label className="field">
-            <span>Target direction</span>
-            <select value={goalDirection} onChange={(event) => setGoalDirection(event.target.value as GoalDirection)}>
-              <option value="at-most">Current value should be at most target</option>
-              <option value="at-least">Current value should be at least target</option>
-            </select>
-          </label>
-        </div>
-        {goalConfig && goalEvaluation ? (
-          <p className="supporting-text">
-            {goalEvaluation.isValid
-              ? `${goalEvaluation.isReached ? "Goal reached" : "Goal not reached"} | Current: ${
-                  resultRows.find((row) => row.label === goalConfig.metricLabel)?.value ?? "--"
-                } | Target: ${goalConfig.target} | Delta: ${
-                  goalEvaluation.delta !== null ? formatNumericValue(Math.abs(goalEvaluation.delta)) : "--"
-                }${goalConfig.lastReachedAt ? ` | Last reached: ${new Date(goalConfig.lastReachedAt).toLocaleString()}` : ""}`
-              : "Selected goal metric is not numeric for this calculator output."}
-          </p>
-        ) : (
-          <p className="supporting-text">Set one measurable target to keep this calculator outcome on track.</p>
-        )}
-      </div>
 
-      <div className="mini-panel">
-        <div className="panel-head">
-          <h3>Scenario vault</h3>
-          <button className="action-button secondary" type="button" onClick={saveScenarioToVault}>
-            <Plus size={15} />
-            Save current scenario
+        <div className="button-row">
+          <button className="action-button" onClick={() => calculate("manual")} type="button">
+            Calculate
           </button>
-        </div>
-        <div className="field-grid">
-          <label className="field">
-            <span>Scenario label</span>
+          <button
+            className="action-button secondary"
+            type="button"
+            onClick={() => {
+              setValues(defaultValues);
+              setCopyStatus("Reset to default values.");
+              calculate("reset", defaultValues);
+            }}
+          >
+            <RefreshCw size={15} />
+            Reset
+          </button>
+          <button
+            className="action-button secondary"
+            type="button"
+            onClick={async () => {
+              const ok = await copyTextToClipboard(stringifyRows(resultRows));
+              setCopyStatus(ok ? "Results copied to clipboard." : "Nothing to copy.");
+            }}
+          >
+            <Copy size={15} />
+            Copy results
+          </button>
+          <button
+            className="action-button secondary"
+            type="button"
+            onClick={async () => {
+              const encoded = encodeBase64Url(
+                JSON.stringify({
+                  values,
+                  currency: selectedCurrency,
+                  autoCalculate,
+                }),
+              );
+              const shareUrl = `${window.location.origin}${window.location.pathname}?state=${encoded}`;
+              const ok = await copyTextToClipboard(shareUrl);
+              setCopyStatus(ok ? "Share link copied." : "Could not copy share link.");
+              if (ok) {
+                trackEvent("calculator_share_link", { tool: id });
+              }
+            }}
+          >
+            <Link2 size={15} />
+            Copy share link
+          </button>
+          <label className="checkbox">
             <input
-              type="text"
-              value={scenarioName}
-              onChange={(event) => setScenarioName(event.target.value)}
-              placeholder="e.g., Aggressive payoff plan"
+              type="checkbox"
+              checked={autoCalculate}
+              onChange={(event) => setAutoCalculate(event.target.checked)}
             />
+            Auto-calculate
           </label>
         </div>
-        {scenarios.length ? (
-          <ul className="plain-list">
-            {scenarios.slice(0, 12).map((scenario) => (
-              <li key={scenario.id}>
-                <strong>{scenario.label}</strong> ({new Date(scenario.createdAt).toLocaleDateString()})
-                <div className="button-row">
-                  <button className="action-button secondary" type="button" onClick={() => applyScenarioFromVault(scenario)}>
-                    Load
-                  </button>
-                  <button
-                    className="action-button secondary"
-                    type="button"
-                    onClick={() => toggleScenarioComparison(scenario.id)}
-                  >
-                    {comparisonScenarioIds.includes(scenario.id) ? "Remove from compare" : "Add to compare"}
-                  </button>
-                  <button className="action-button secondary" type="button" onClick={() => removeScenarioFromVault(scenario.id)}>
-                    Delete
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="supporting-text">No saved scenarios yet. Save your current setup to build your comparison vault.</p>
-        )}
+        </div>
+        <div className="calc-results" aria-label="Results">
+          <h3 className="calc-results-title">Results</h3>
+        <ResultList rows={resultRows} />
+          {copyStatus ? <p className="supporting-text" role="status">{copyStatus}</p> : null}
+        </div>
+      </div>
+
+      <div className="mini-panel">
+        <h3 className="mini-heading">
+          <Sparkles size={15} />
+          Insights
+        </h3>
+        <ul className="plain-list">
+          {insights.map((insight) => (
+            <li key={insight}>{insight}</li>
+          ))}
+        </ul>
       </div>
 
       {comparisonRows.length > 0 ? (
@@ -2759,61 +2906,6 @@ export function CalculatorTool({ id }: { id: CalculatorId }) {
               </tbody>
             </table>
           </div>
-        </div>
-      ) : null}
-
-      <div className="mini-panel">
-        <div className="panel-head">
-          <h3>Smart action plan</h3>
-          <button
-            className="action-button secondary"
-            type="button"
-            onClick={async () => {
-              const ok = await copyTextToClipboard(smartActionPlan.map((entry, index) => `${index + 1}. ${entry}`).join("\n"));
-              setCopyStatus(ok ? "Action plan copied." : "Nothing to copy.");
-            }}
-          >
-            <Copy size={15} />
-            Copy plan
-          </button>
-        </div>
-        <ul className="plain-list">
-          {smartActionPlan.map((plan) => (
-            <li key={plan}>{plan}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mini-panel">
-        <h3 className="mini-heading">
-          <Sparkles size={15} />
-          Insights
-        </h3>
-        <ul className="plain-list">
-          {insights.map((insight) => (
-            <li key={insight}>{insight}</li>
-          ))}
-        </ul>
-      </div>
-
-      {funnelLinks.length ? (
-        <div className="mini-panel">
-          <h3>Funnel navigation</h3>
-          <ul className="plain-list">
-            {funnelLinks.map((link) => (
-              <li key={`${id}-${link.id}-${link.label}`}>
-                <strong>{link.label}</strong>: {link.description}
-                <div className="button-row">
-                  <button className="action-button secondary" type="button" onClick={() => openFunnelCalculator(link.id, false)}>
-                    Open {link.id}
-                  </button>
-                  <button className="action-button secondary" type="button" onClick={() => openFunnelCalculator(link.id, true)}>
-                    Open with carry-over
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       ) : null}
 
@@ -3088,6 +3180,217 @@ export function CalculatorTool({ id }: { id: CalculatorId }) {
           />
         </div>
       ) : null}
+
+      <div className="mini-panel">
+        <div className="panel-head">
+          <h3>Smart action plan</h3>
+          <button
+            className="action-button secondary"
+            type="button"
+            onClick={async () => {
+              const ok = await copyTextToClipboard(smartActionPlan.map((entry, index) => `${index + 1}. ${entry}`).join("\n"));
+              setCopyStatus(ok ? "Action plan copied." : "Nothing to copy.");
+            }}
+          >
+            <Copy size={15} />
+            Copy plan
+          </button>
+        </div>
+        <ul className="plain-list">
+          {smartActionPlan.map((plan) => (
+            <li key={plan}>{plan}</li>
+          ))}
+        </ul>
+      </div>
+
+      {funnelLinks.length ? (
+        <div className="mini-panel">
+          <h3>Continue with a related calculator</h3>
+          <ul className="plain-list">
+            {funnelLinks.map((link) => (
+              <li key={`${id}-${link.id}-${link.label}`}>
+                <strong>{link.label}</strong>: {link.description}
+                <div className="button-row">
+                  <button className="action-button secondary" type="button" onClick={() => openFunnelCalculator(link.id, false)}>
+                    Open {humanizeCalculatorId(link.id)}
+                  </button>
+                  <button className="action-button secondary" type="button" onClick={() => openFunnelCalculator(link.id, true)}>
+                    Open with my numbers
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <details className="tool-more">
+        <summary>More tools: saved sessions, finance profile, goals &amp; scenario compare</summary>
+        <ToolSessionControls
+          sessionId={toolSession.sessionId}
+          sessionLabel={toolSession.sessionLabel}
+          sessions={toolSession.sessions}
+          description="Each calculator workspace session is saved locally and linked to this calculator route."
+          onSelectSession={(nextSessionId) => {
+            toolSession.selectSession(nextSessionId);
+            setCopyStatus("Switched calculator workspace session.");
+          }}
+          onCreateSession={() => {
+            toolSession.createSession();
+            setCopyStatus("Created a new calculator workspace session.");
+          }}
+          onRenameSession={(nextLabel) => toolSession.renameSession(nextLabel)}
+        />
+
+        {isFinanceCalculator && activeFinanceProfile ? (
+          <div className="mini-panel">
+            <div className="panel-head">
+              <h3>Reusable finance profile</h3>
+              <button className="action-button secondary" type="button" onClick={applyFinanceProfile}>
+                <Sparkles size={15} />
+                Apply profile
+              </button>
+            </div>
+            <div className="field-grid">
+              <label className="field">
+                <span>Profile</span>
+                <select value={selectedFinanceProfileId} onChange={(event) => setSelectedFinanceProfileId(event.target.value)}>
+                  {FINANCE_PROFILE_PRESETS.map((profile) => (
+                    <option key={profile.id} value={profile.id}>
+                      {profile.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p className="supporting-text">{activeFinanceProfile.description}</p>
+          </div>
+        ) : null}
+
+        <div className="mini-panel">
+          <div className="panel-head">
+            <h3>Goal tracker</h3>
+            <div className="button-row">
+              <button
+                className="action-button secondary"
+                type="button"
+                onClick={() => {
+                  const parsedTarget = Number(goalTarget);
+                  if (!goalMetricLabel || !Number.isFinite(parsedTarget)) {
+                    setCopyStatus("Choose a metric and a numeric goal target first.");
+                    return;
+                  }
+                  const nextGoal: CalculatorGoalConfig = {
+                    metricLabel: goalMetricLabel,
+                    target: parsedTarget,
+                    direction: goalDirection,
+                    lastReachedAt: null,
+                  };
+                  setGoalConfig(nextGoal);
+                  setCopyStatus(`Goal saved for "${goalMetricLabel}".`);
+                  trackEvent("calculator_goal_save", { tool: id, metric: goalMetricLabel, direction: goalDirection });
+                }}
+              >
+                Save goal
+              </button>
+              <button
+                className="action-button secondary"
+                type="button"
+                onClick={() => {
+                  setGoalConfig(null);
+                  setGoalTarget("");
+                  setCopyStatus("Goal cleared.");
+                }}
+              >
+                Clear goal
+              </button>
+            </div>
+          </div>
+          <div className="field-grid">
+            <label className="field">
+              <span>Metric</span>
+              <select value={goalMetricLabel} onChange={(event) => setGoalMetricLabel(event.target.value)}>
+                {resultRows.map((row) => (
+                  <option key={row.label} value={row.label}>
+                    {row.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>Target value</span>
+              <input type="number" value={goalTarget} onChange={(event) => setGoalTarget(event.target.value)} />
+            </label>
+            <label className="field">
+              <span>Target direction</span>
+              <select value={goalDirection} onChange={(event) => setGoalDirection(event.target.value as GoalDirection)}>
+                <option value="at-most">Current value should be at most target</option>
+                <option value="at-least">Current value should be at least target</option>
+              </select>
+            </label>
+          </div>
+          {goalConfig && goalEvaluation ? (
+            <p className="supporting-text">
+              {goalEvaluation.isValid
+                ? `${goalEvaluation.isReached ? "Goal reached" : "Goal not reached"} | Current: ${
+                    resultRows.find((row) => row.label === goalConfig.metricLabel)?.value ?? "--"
+                  } | Target: ${goalConfig.target} | Delta: ${
+                    goalEvaluation.delta !== null ? formatNumericValue(Math.abs(goalEvaluation.delta)) : "--"
+                  }${goalConfig.lastReachedAt ? ` | Last reached: ${new Date(goalConfig.lastReachedAt).toLocaleString()}` : ""}`
+                : "Selected goal metric is not numeric for this calculator output."}
+            </p>
+          ) : (
+            <p className="supporting-text">Set one measurable target to keep this calculator outcome on track.</p>
+          )}
+        </div>
+
+        <div className="mini-panel">
+          <div className="panel-head">
+            <h3>Scenario vault</h3>
+            <button className="action-button secondary" type="button" onClick={saveScenarioToVault}>
+              <Plus size={15} />
+              Save current scenario
+            </button>
+          </div>
+          <div className="field-grid">
+            <label className="field">
+              <span>Scenario label</span>
+              <input
+                type="text"
+                value={scenarioName}
+                onChange={(event) => setScenarioName(event.target.value)}
+                placeholder="e.g., Aggressive payoff plan"
+              />
+            </label>
+          </div>
+          {scenarios.length ? (
+            <ul className="plain-list">
+              {scenarios.slice(0, 12).map((scenario) => (
+                <li key={scenario.id}>
+                  <strong>{scenario.label}</strong> ({new Date(scenario.createdAt).toLocaleDateString()})
+                  <div className="button-row">
+                    <button className="action-button secondary" type="button" onClick={() => applyScenarioFromVault(scenario)}>
+                      Load
+                    </button>
+                    <button
+                      className="action-button secondary"
+                      type="button"
+                      onClick={() => toggleScenarioComparison(scenario.id)}
+                    >
+                      {comparisonScenarioIds.includes(scenario.id) ? "Remove from compare" : "Add to compare"}
+                    </button>
+                    <button className="action-button secondary" type="button" onClick={() => removeScenarioFromVault(scenario.id)}>
+                      Delete
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="supporting-text">No saved scenarios yet. Save your current setup to build your comparison vault.</p>
+          )}
+        </div>
+      </details>
     </section>
   );
 }

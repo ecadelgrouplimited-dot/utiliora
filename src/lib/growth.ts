@@ -20,14 +20,16 @@ export interface ResolvedWorkflowBundle extends WorkflowBundleDefinition {
 }
 
 const HERO_TOOL_KEYS: readonly ToolKey[] = [
+  { category: "calculators", slug: "percentage-calculator" },
   { category: "calculators", slug: "age-calculator" },
   { category: "calculators", slug: "bmi-calculator" },
-  { category: "calculators", slug: "body-fat-calculator" },
-  { category: "calculators", slug: "water-intake-calculator" },
-  { category: "seo-tools", slug: "meta-tag-generator" },
-  { category: "seo-tools", slug: "adsense-readiness-auditor" },
-  { category: "developer-tools", slug: "accessibility-auditor-fix-planner" },
+  { category: "calculators", slug: "auto-loan-calculator" },
+  { category: "productivity-tools", slug: "transcript-subtitle-studio" },
   { category: "image-tools", slug: "background-remover" },
+  { category: "image-tools", slug: "webp-to-png-converter" },
+  { category: "developer-tools", slug: "jwt-decoder" },
+  { category: "developer-tools", slug: "accessibility-auditor-fix-planner" },
+  { category: "seo-tools", slug: "case-converter" },
   { category: "branding-tools", slug: "business-cards-design" },
   { category: "productivity-tools", slug: "bank-statement-normalizer-expense-intelligence" },
 ] as const;
@@ -36,15 +38,24 @@ const TOOL_NEXT_STEP_MAP: Readonly<Record<string, ToolKey>> = {
   "seo-tools/meta-tag-generator": { category: "seo-tools", slug: "adsense-readiness-auditor" },
   "seo-tools/adsense-readiness-auditor": { category: "developer-tools", slug: "accessibility-auditor-fix-planner" },
   "developer-tools/accessibility-auditor-fix-planner": { category: "seo-tools", slug: "meta-tag-generator" },
+  "seo-tools/case-converter": { category: "seo-tools", slug: "word-counter" },
+  "seo-tools/word-counter": { category: "seo-tools", slug: "case-converter" },
   "image-tools/background-remover": { category: "branding-tools", slug: "business-cards-design" },
+  "image-tools/webp-to-png-converter": { category: "image-tools", slug: "image-compressor" },
+  "image-tools/webp-to-jpg-converter": { category: "image-tools", slug: "image-compressor" },
+  "image-tools/svg-to-png-converter": { category: "image-tools", slug: "image-resizer" },
   "branding-tools/business-cards-design": { category: "image-tools", slug: "barcode-generator" },
   "productivity-tools/bank-statement-normalizer-expense-intelligence": {
     category: "productivity-tools",
     slug: "csv-cleanup-mapping-studio",
   },
   "productivity-tools/csv-cleanup-mapping-studio": {
-    category: "productivity-tools",
-    slug: "bank-statement-normalizer-expense-intelligence",
+    category: "developer-tools",
+    slug: "json-csv-converter",
+  },
+  "productivity-tools/transcript-subtitle-studio": {
+    category: "seo-tools",
+    slug: "word-counter",
   },
   "productivity-tools/document-compare-redline": {
     category: "productivity-tools",
@@ -54,9 +65,18 @@ const TOOL_NEXT_STEP_MAP: Readonly<Record<string, ToolKey>> = {
     category: "productivity-tools",
     slug: "document-compare-redline",
   },
+  "developer-tools/jwt-decoder": { category: "developer-tools", slug: "hash-generator" },
+  "developer-tools/hash-generator": { category: "developer-tools", slug: "jwt-decoder" },
+  "developer-tools/regex-tester": { category: "developer-tools", slug: "json-csv-converter" },
+  "developer-tools/json-csv-converter": { category: "seo-tools", slug: "json-formatter" },
   "calculators/body-fat-calculator": { category: "calculators", slug: "water-intake-calculator" },
   "calculators/bmi-calculator": { category: "calculators", slug: "body-fat-calculator" },
   "calculators/age-calculator": { category: "calculators", slug: "date-difference-calculator" },
+  "calculators/percentage-calculator": { category: "calculators", slug: "discount-calculator" },
+  "calculators/discount-calculator": { category: "calculators", slug: "tip-calculator" },
+  "calculators/tip-calculator": { category: "calculators", slug: "percentage-calculator" },
+  "calculators/gpa-calculator": { category: "calculators", slug: "percentage-calculator" },
+  "calculators/auto-loan-calculator": { category: "calculators", slug: "loan-emi-calculator" },
 } as const;
 
 const WORKFLOW_BUNDLE_DEFINITIONS: readonly WorkflowBundleDefinition[] = [
@@ -82,10 +102,25 @@ const WORKFLOW_BUNDLE_DEFINITIONS: readonly WorkflowBundleDefinition[] = [
     outcome: "Cleaner assets, faster social production, and better conversion-ready visuals.",
     toolKeys: [
       { category: "image-tools", slug: "background-remover" },
+      { category: "image-tools", slug: "webp-to-png-converter" },
+      { category: "image-tools", slug: "svg-to-png-converter" },
       { category: "image-tools", slug: "image-resizer" },
       { category: "image-tools", slug: "image-compressor" },
       { category: "branding-tools", slug: "business-cards-design" },
-      { category: "image-tools", slug: "barcode-generator" },
+    ],
+  },
+  {
+    slug: "developer-debugging-kit",
+    title: "Developer Debugging & Data Kit",
+    summary: "Decode JWTs, test regular expressions, compute SHA/HMAC checksums, and convert JSON/CSV payloads locally with zero server exposure.",
+    audience: "Full-stack engineers, backend developers, security auditors, data analysts",
+    outcome: "Faster API debugging and payload conversion without leaking tokens or production data to cloud tools.",
+    toolKeys: [
+      { category: "developer-tools", slug: "jwt-decoder" },
+      { category: "developer-tools", slug: "regex-tester" },
+      { category: "developer-tools", slug: "hash-generator" },
+      { category: "developer-tools", slug: "json-csv-converter" },
+      { category: "seo-tools", slug: "json-formatter" },
     ],
   },
   {

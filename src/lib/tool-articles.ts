@@ -801,6 +801,441 @@ const ARTICLES: Record<string, ToolArticle> = {
       },
     ],
   },
+  "productivity-tools/transcript-subtitle-studio": {
+    intro: [
+      "Transcript & Subtitle Studio cleans up raw transcripts, converts between SRT, VTT, and timed text formats, shifts subtitle timestamps when audio drifts, and highlights filler words and reading-speed violations — all inside your browser.",
+      "Auto-generated captions from Whisper, YouTube, or Zoom almost always need a cleanup pass before publishing: broken line breaks, drifted timecodes, or cue blocks that flash too fast to read. Fixing them here avoids opening a heavyweight video editor just to repair a caption file.",
+    ],
+    useCases: [
+      "Convert SRT subtitles to WebVTT (or back) for HTML5 video players, YouTube, Vimeo, and course platforms.",
+      "Shift all subtitle timestamps forward or backward by milliseconds or seconds when an intro bumper is added or trimmed.",
+      "Strip timestamps and speaker tags from a VTT/SRT file to produce a clean readable article, show notes, or meeting transcript.",
+      "Audit characters-per-second (CPS) and line length so captions stay comfortable to read on mobile and TV screens.",
+    ],
+    tips: [
+      "Keep subtitle cues under 42 characters per line and at most 2 lines per cue so viewers don't spend their attention scanning text.",
+      "Aim for 15–20 characters per second (CPS); anything above 22 CPS feels rushed for most readers.",
+      "When syncing drifted subtitles, check both the first and last spoken lines — a constant offset means a simple time shift, whereas growing drift means a frame-rate mismatch.",
+    ],
+    faq: [
+      {
+        question: "What is the difference between SRT and VTT subtitle files?",
+        answer:
+          "SRT (SubRip) uses comma-separated milliseconds (00:01:20,500) and numbered cues, while WebVTT starts with a WEBVTT header, uses period-separated milliseconds (00:01:20.500), and supports styling and positioning for web video players.",
+      },
+      {
+        question: "Can I extract plain text from an SRT or VTT file?",
+        answer:
+          "Yes — import your subtitle file and export or copy the cleaned transcript view, which strips cue numbers and timecodes while preserving paragraph flow.",
+      },
+    ],
+  },
+  "calculators/auto-loan-calculator": {
+    intro: [
+      "The Auto Loan Calculator models the complete cost of financing a vehicle: monthly payment, sales tax on the purchase price, down payment and trade-in credits, dealer fees, and total interest over the loan term.",
+      "Dealerships love negotiating on monthly payment because stretching a loan from 48 to 72 or 84 months makes almost any car look affordable per month while quietly adding thousands in interest. Seeing the principal, tax, and interest side by side puts you back in control of the math.",
+    ],
+    useCases: [
+      "Calculate your real monthly car payment before visiting a dealership so you can spot payment-packing add-ons immediately.",
+      "Compare 36-, 48-, 60-, and 72-month loan terms to see the exact trade-off between monthly cash flow and total interest paid.",
+      "Compare a manufacturer low-APR financing promo against a cash-back rebate financed with a credit-union loan.",
+      "See how much putting an extra down payment or higher trade-in value lowers both sales tax and monthly payments.",
+    ],
+    tips: [
+      "Negotiate the out-the-door price of the car first, never the monthly payment — otherwise term length and add-ons get muddled together.",
+      "Get pre-approved by your bank or credit union before walking into the dealership; it gives you a hard rate ceiling the dealer has to beat.",
+      "Avoid 72- and 84-month terms unless the promotional APR is near zero — cars depreciate faster than long loans pay down principal, leaving you underwater.",
+    ],
+    faq: [
+      {
+        question: "What is a good loan term for buying a car?",
+        answer:
+          "Financial planners generally recommend the 20/4/10 guideline: at least 20% down, a loan term no longer than 4 years (48 months), and total monthly vehicle expenses under 10% of gross income. A 60-month term is common, but shorter terms save substantial interest.",
+      },
+      {
+        question: "Does a trade-in reduce the sales tax on a car?",
+        answer:
+          "In most jurisdictions, yes — sales tax is calculated on the difference between the new vehicle's price and your trade-in value, though a few states tax the full purchase price regardless.",
+      },
+    ],
+  },
+  "calculators/percentage-calculator": {
+    intro: [
+      "The Percentage Calculator solves all seven everyday percentage formulas in one instant workbench: X% of Y, percentage increase and decrease, what percent X is of Y, percentage change between two numbers, symmetric percentage difference, and reverse percentage before a markup or tax.",
+      "Most people know the basic percentage formula, but switching between forward markup, percentage change, and reverse pre-tax calculations is where spreadsheet mistakes happen. Computing all seven views simultaneously makes it impossible to pick the wrong direction.",
+    ],
+    useCases: [
+      "Calculate exact percentage growth or decline between two periods for revenue, traffic, weight, or portfolio performance.",
+      "Find what percentage a line item represents of a total budget, invoice, or exam score.",
+      "Work backward from a tax-inclusive or marked-up total to recover the original base amount (reverse percentage).",
+      "Apply a quick percentage markup or markdown to a price list without opening a spreadsheet.",
+    ],
+    tips: [
+      "Percentage change and percentage difference are not the same: percentage change measures movement from an old value to a new one, while percentage difference compares two peers against their average.",
+      "To reverse a 20% addition (like VAT or markup), divide by 1.20 rather than subtracting 20% of the final number — subtracting 20% from 120 gives 96, not 100.",
+      "A 50% drop requires a 100% gain just to get back to break-even because the base shrinks after the first change.",
+    ],
+    faq: [
+      {
+        question: "How do I calculate percentage increase between two numbers?",
+        answer:
+          "Subtract the original value from the new value, divide that difference by the original value, and multiply by 100: ((New − Old) ÷ Old) × 100.",
+      },
+      {
+        question: "How do I find the original price before a percentage increase?",
+        answer:
+          "Divide the final number by (1 + percentage/100). For example, if an item costs $115 after a 15% tax, divide 115 by 1.15 to get the $100 pre-tax price.",
+      },
+    ],
+  },
+  "calculators/discount-calculator": {
+    intro: [
+      "The Discount Calculator computes your final checkout price and total savings after a primary percentage sale, an optional stacked second percentage discount, a flat promo coupon code, and sales tax — plus per-item unit cost.",
+      "Retailers frequently advertise \"30% off plus an extra 20% off\" knowing shoppers instinctively read that as 50% off. In reality, stacked discounts apply sequentially (30% off leaves 70%, and 20% off that 70% equals 44% total off). This calculator shows the true effective discount rate immediately.",
+    ],
+    useCases: [
+      "Check the real out-the-door price during Black Friday, clearance, or seasonal stacked promotions.",
+      "Compare whether a percentage-off code or a flat dollar-off coupon saves more on your cart total.",
+      "Verify per-unit cost when buying multi-packs or wholesale bundles with tiered discounts.",
+      "Model promotional pricing for your own ecommerce store to ensure stacked coupons don't erase margin.",
+    ],
+    tips: [
+      "Stacked percentage discounts multiply the remaining price factors: 25% off followed by 10% off is 1 − (0.75 × 0.90) = 32.5% total discount, not 35%.",
+      "When a store applies a flat coupon before a percentage discount, you save less than if the percentage discount runs first — check the checkout breakdown.",
+      "Include your local sales tax rate so you compare the true cash outlay against online competitors.",
+    ],
+    faq: [
+      {
+        question: "Why isn't 20% off plus an extra 20% off equal to 40% off?",
+        answer:
+          "Because the second 20% discount is taken off the already-reduced price (80% of original), not the original tag price. 20% of 80% is 16%, so the combined discount is 36% off.",
+      },
+      {
+        question: "Should sales tax be calculated before or after the discount?",
+        answer:
+          "For store discounts and seller coupons, sales tax is almost always calculated on the discounted net price you actually pay.",
+      },
+    ],
+  },
+  "calculators/tip-calculator": {
+    intro: [
+      "The Tip Calculator works out the exact gratuity, total bill with tax, and per-person split for any group size — while letting you compare tipping on the pre-tax subtotal versus the post-tax bill.",
+      "Whether you are splitting a dinner check across six people, checking how much extra you pay when a POS screen calculates tip on top of sales tax, or rounding up so nobody deals with loose change, the numbers update live.",
+    ],
+    useCases: [
+      "Split a restaurant bill, bar tab, or group delivery order evenly down to the cent.",
+      "See the dollar difference between tipping on the pre-tax food subtotal versus the post-tax total.",
+      "Use the rounded-up per-person figure when settling up in cash or quick peer-to-peer transfers.",
+      "Check standard 15%, 18%, 20%, or 25% service tips in seconds without mental math at the table.",
+    ],
+    tips: [
+      "Etiquette standards traditionally calculate restaurant tips on the pre-tax subtotal, though payment terminals often default to post-tax percentages.",
+      "When splitting a bill in cash, use the rounded-up per-person amount so the table never comes up short after rounding.",
+      "Double the tax is a common mental shortcut in areas with an 8–10% sales tax, but an exact calculator avoids under- or over-tipping when tax rates vary.",
+    ],
+    faq: [
+      {
+        question: "Should I tip on the pre-tax subtotal or the total after tax?",
+        answer:
+          "Standard tipping etiquette bases the tip on the pre-tax subtotal of food and drinks, because sales tax goes to the government rather than representing service value.",
+      },
+      {
+        question: "How do you split a bill with tip evenly among friends?",
+        answer:
+          "Enter the subtotal, tip percentage, tax rate, and number of people in the party; the calculator divides both the tip and the grand total equally per person.",
+      },
+    ],
+  },
+  "calculators/gpa-calculator": {
+    intro: [
+      "The GPA Calculator computes your weighted 4.0-scale semester GPA, combines it with your prior credits and cumulative GPA, and calculates the exact average grade you need in upcoming credits to hit a target GPA.",
+      "Because different credit hours carry different weights — a 4-credit lab moves your GPA four times as much as a 1-credit seminar — eyeing letter grades alone can be misleading. Planning with credit-weighted math shows exactly which courses move the needle for honors, scholarships, or academic standing.",
+    ],
+    useCases: [
+      "Calculate your semester GPA from credit hours across A, B, C, D, and F courses.",
+      "Combine your current semester's grades with your existing cumulative GPA and completed credits.",
+      "Find out what GPA you must average over your next 12–30 credits to reach a 3.0, 3.5, or 3.8 cumulative target.",
+      "Test \"what-if\" scenarios before drop/pass-fail deadlines to see how a single course grade affects your cumulative standing.",
+    ],
+    tips: [
+      "High-credit courses dominate your GPA: raising a B to an A in a 4-credit course adds 4 quality points, the same as raising four separate 1-credit courses.",
+      "As total completed credits grow, your cumulative GPA becomes harder to move — check the Target GPA required-grade metric early in your degree.",
+      "Pass/Fail courses usually count toward graduation credits without entering the GPA denominator, which can protect your GPA in tough electives.",
+    ],
+    faq: [
+      {
+        question: "How is GPA calculated on a 4.0 scale?",
+        answer:
+          "Multiply each course's credit hours by its grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0), sum those quality points, and divide by the total graded credit hours.",
+      },
+      {
+        question: "How can I find what grades I need to raise my cumulative GPA?",
+        answer:
+          "Enter your prior cumulative GPA, prior credits, Target GPA, and future planned credits; the Required Future GPA metric shows the exact grade-point average needed across those upcoming credits.",
+      },
+    ],
+  },
+  "seo-tools/case-converter": {
+    intro: [
+      "The Case Converter transforms text instantly across 13 typography and programming cases — including smart Title Case, Sentence case, UPPERCASE, lowercase, camelCase, PascalCase, snake_case, kebab-case, and CONSTANT_CASE — plus one-click text cleanup tools.",
+      "Whether you accidentally typed a paragraph with Caps Lock on, need AP-style headline capitalization for blog titles and meta tags, or are converting a list of human labels into database column names (`snake_case`) or URL slugs (`kebab-case`), everything updates in one click in your browser.",
+    ],
+    useCases: [
+      "Format article headlines, YouTube titles, and SEO meta titles into clean Title Case where minor prepositions stay lowercase.",
+      "Convert ALL CAPS pasted text from PDFs, legal notices, or spreadsheets back into natural Sentence case.",
+      "Transform variable names and API fields between `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, and `CONSTANT_CASE`.",
+      "Clean up messy lists with one-click duplicate line removal, whitespace normalization, and A–Z sorting.",
+    ],
+    tips: [
+      "Smart Title Case automatically keeps short conjunctions and prepositions (`and`, `in`, `of`, `to`, `for`) lowercase unless they start or end the title.",
+      "Converting between developer cases (`camelCase` ↔ `snake_case` ↔ `kebab-case`) automatically splits word boundaries so `userProfileId` becomes `user_profile_id` cleanly.",
+      "Use the Undo button anytime if you apply a cleanup utility like deduplication or sorting and want to step back.",
+    ],
+    faq: [
+      {
+        question: "What is the difference between Title Case and Capitalized Case?",
+        answer:
+          "Capitalized Case (Start Case) capitalizes the first letter of every single word, whereas smart Title Case keeps minor articles, conjunctions, and short prepositions (like 'and', 'of', 'in', 'the') lowercase unless they are the first or last word.",
+      },
+      {
+        question: "Can this tool convert between camelCase, snake_case, and kebab-case?",
+        answer:
+          "Yes — the tokenizer detects existing camelCase humps, underscores, hyphens, dots, and spaces so you can switch directly between any programming or URL naming convention.",
+      },
+    ],
+  },
+  "image-tools/webp-to-png-converter": {
+    intro: [
+      "The WebP to PNG Converter turns Google WebP images into lossless, universally compatible PNG files right in your browser — preserving full alpha transparency with zero server uploads.",
+      "Modern websites serve images in WebP because it is small, but when you save an image from the web and try to drop it into older editors, print workflows, or document portals, WebP is still frequently rejected. Converting locally to PNG fixes compatibility in a second.",
+    ],
+    useCases: [
+      "Convert WebP images saved from websites into standard PNGs that open in any desktop app, presentation deck, or print portal.",
+      "Preserve transparent backgrounds on logos, icons, and product cutouts when moving from WebP to PNG.",
+      "Resize or scale the image dimensions during the same conversion pass without opening a second tool.",
+      "Convert sensitive or proprietary graphics privately without uploading files to a cloud conversion queue.",
+    ],
+    tips: [
+      "PNG is lossless and supports full alpha transparency, making it the right target for logos, UI screenshots, and cutouts.",
+      "If you don't need transparency and want a smaller file for photos, use the WebP to JPG Converter instead.",
+      "Leave width and height at 0 to preserve the exact original pixel dimensions of your WebP file.",
+    ],
+    faq: [
+      {
+        question: "Does converting WebP to PNG preserve transparent backgrounds?",
+        answer:
+          "Yes — both WebP and PNG support full alpha channels, and our browser-canvas conversion preserves transparency pixel for pixel.",
+      },
+      {
+        question: "Are my WebP files uploaded to a server?",
+        answer:
+          "No. Your browser decodes the WebP image and encodes the PNG locally on your device, so conversion is instant and completely private.",
+      },
+    ],
+  },
+  "image-tools/webp-to-jpg-converter": {
+    intro: [
+      "The WebP to JPG Converter transforms `.webp` images into standard `.jpg` files directly in your browser, with adjustable JPEG quality and clean white background compositing for transparent sources.",
+      "Many government portals, job boards, legacy CMS platforms, and print kiosks only accept `.jpg` or `.jpeg` uploads. Converting locally lets you meet those strict upload rules without sending personal photos or IDs to a third-party server.",
+    ],
+    useCases: [
+      "Convert `.webp` photos downloaded from the web into `.jpg` for upload portals that only accept JPEG files.",
+      "Dial in the exact JPEG quality slider (from compact web size to 95%+ archival quality) while watching the live file-size delta.",
+      "Automatically composite transparent WebP graphics onto a clean white background instead of getting black-filled artifacts.",
+      "Optionally resize oversized dimensions in the same step to stay under strict portal megabyte caps.",
+    ],
+    tips: [
+      "A JPEG quality setting between 0.82 and 0.90 delivers visually lossless photography at a fraction of an uncompressed file's size.",
+      "Because JPG does not support transparency, transparent areas in your WebP are automatically filled with crisp white rather than black.",
+      "Need to keep a transparent background? Switch to the WebP to PNG Converter with one click in the workflow bar.",
+    ],
+    faq: [
+      {
+        question: "What happens to transparent areas when converting WebP to JPG?",
+        answer:
+          "JPEG does not support transparency. Unlike basic converters that let transparent pixels turn black, this tool composites transparent regions onto a clean white background before encoding.",
+      },
+      {
+        question: "Is WebP to JPG conversion free and private?",
+        answer:
+          "Yes — it runs 100% locally in your browser with no file limits, watermarks, or server uploads.",
+      },
+    ],
+  },
+  "image-tools/svg-to-png-converter": {
+    intro: [
+      "The SVG to PNG Converter rasterizes vector `.svg` files or raw `<svg>` code into crisp, high-resolution PNG, WebP, or JPG images at 1x to 4x Retina scale — entirely in your browser.",
+      "Because SVG is vector math rather than fixed pixels, you can render a 24×24 icon at 1024×1024 or 4x DPI without a hint of blurriness. You can upload an `.svg` file or paste and edit `<svg>` markup live before exporting.",
+    ],
+    useCases: [
+      "Export vector logos and icons as high-DPI PNGs for social profiles, app icons, slide decks, and email signatures that reject SVG.",
+      "Paste raw `<svg>` code from Figma, Lucide, Heroicons, or AI generators and render it directly to a downloadable PNG.",
+      "Generate 2x, 3x, or 4x Retina assets from a single vector file with locked aspect ratio.",
+      "Preview and export icons on either a transparent checkerboard or a custom solid brand background color.",
+    ],
+    tips: [
+      "Use the 2x or 4x DPI scale multiplier when exporting logos for presentations or high-density displays so edges stay razor-sharp.",
+      "Keep Aspect Ratio locked when typing a custom width so the height scales proportionally from the SVG's `viewBox`.",
+      "If your SVG uses `currentColor`, edit the `stroke` or `fill` attribute directly in the live SVG markup box to set any hex color before exporting.",
+    ],
+    faq: [
+      {
+        question: "Can I upscale a small SVG to a large PNG without losing quality?",
+        answer:
+          "Yes! Because SVG graphics are defined by mathematical paths rather than pixels, scaling an SVG to 2000px or 4x DPI renders crisp vector edges at the target resolution before saving to PNG.",
+      },
+      {
+        question: "Can I paste raw SVG code instead of uploading a file?",
+        answer:
+          "Yes — paste or edit `<svg>...</svg>` markup directly in the editor and the live preview and rasterizer update immediately.",
+      },
+    ],
+  },
+  "developer-tools/jwt-decoder": {
+    intro: [
+      "The JWT Decoder & Inspector unpacks JSON Web Tokens (JWS) into their JOSE Header, Payload claims, and Signature, translates Unix timestamps (`exp`, `iat`, `nbf`) into human-readable dates with a live countdown, and verifies HMAC signatures locally via Web Crypto.",
+      "Debugging authentication bugs often tempts developers to paste production bearer tokens into third-party websites. Because a live JWT grants whoever holds it access to the user's session, decoding and verifying tokens 100% client-side in your browser with zero network requests is the only safe way to inspect them.",
+    ],
+    useCases: [
+      "Inspect OAuth2, OIDC, Auth0, Clerk, Supabase, or custom API bearer tokens during local and staging debugging.",
+      "Check immediately whether a 401 Unauthorized error is caused by an expired `exp` claim or a clock-skew `nbf` timestamp.",
+      "Verify `HS256`, `HS384`, or `HS512` token signatures against your signing secret right in the browser.",
+      "Audit tokens for security antipatterns like `alg: none`, missing expiration claims, or PII leaked inside unencrypted payloads.",
+    ],
+    tips: [
+      "You can paste a full `Authorization: Bearer eyJ...` header string — the tool automatically strips the `Bearer` prefix.",
+      "Remember that standard JWTs (JWS) are Base64URL-encoded and signed, not encrypted: anyone who can read the token can read every field in its payload.",
+      "When verifying HMAC signatures, compare the expected Base64URL signature output if your backend claims a signature mismatch.",
+    ],
+    faq: [
+      {
+        question: "Is it safe to paste a production JWT into this decoder?",
+        answer:
+          "Yes — decoding and Web Crypto HMAC verification execute entirely inside your browser's JavaScript runtime with zero network calls. Still, as general security hygiene, avoid sharing screenshots of unexpired production tokens.",
+      },
+      {
+        question: "Can I decode a JWT without the secret key?",
+        answer:
+          "Yes. The header and payload of a signed JWT (JWS) are Base64URL-encoded JSON, so anyone can decode and read them without the secret key. The secret or public key is only required to verify that the signature was not tampered with.",
+      },
+    ],
+  },
+  "developer-tools/regex-tester": {
+    intro: [
+      "The Regex Tester & Debugger evaluates regular expressions in real time against your test strings, highlights every match and capture group inline, previews string replacements, and generates ready-to-paste code snippets for JavaScript, Python, and Go.",
+      "Writing regular expressions blind in application code means re-running tests for every escaped slash or greedy quantifier. Testing interactively with live capture-group inspection and one-click common patterns turns a 20-minute regex struggle into a 30-second check.",
+    ],
+    useCases: [
+      "Build and test validation patterns for emails, URLs, IPv4 addresses, slugs, dates, and log lines.",
+      "Inspect numbered (`$1`, `$2`) and named (`(?<name>...)`) capture groups across every match in a multi-line sample.",
+      "Preview `.replace()` transformations using `$1` or `$<name>` backreferences before running bulk find-and-replace in code.",
+      "Copy ready-to-run regex boilerplate for JavaScript/TypeScript, Python `re`, or Go `regexp`.",
+    ],
+    tips: [
+      "Enable the `m` (multiline) flag when you want `^` and `$` to match the start and end of each line rather than the entire text block.",
+      "Use named capture groups like `(?<year>\\d{4})` to make complex extraction patterns self-documenting in both the match table and your code.",
+      "Watch out for greedy quantifiers (`.*`) matching across multiple tokens; add `?` (`.*?`) or use negated character classes (`[^\"\\n]+`) for tight matches.",
+    ],
+    faq: [
+      {
+        question: "What do the regex flags g, i, m, and s mean?",
+        answer:
+          "'g' (global) finds all matches rather than stopping after the first; 'i' makes matching case-insensitive; 'm' (multiline) makes ^ and $ match line boundaries; and 's' (dotAll) allows the dot (.) to match newline characters.",
+      },
+      {
+        question: "How do I reference capture groups in the Replacement preview?",
+        answer:
+          "Use $1, $2, etc. for numbered capture groups, $& for the entire match, or $<name> for named capture groups — the exact syntax used by JavaScript's String.prototype.replace().",
+      },
+    ],
+  },
+  "developer-tools/hash-generator": {
+    intro: [
+      "The Cryptographic Hash & HMAC Generator computes SHA-256, SHA-512, SHA-384, SHA-1, and CRC-32 digests simultaneously as you type or drop a local file, with built-in HMAC secret signing and a constant-style hash comparison verifier.",
+      "Powered by the native browser Web Crypto API (`crypto.subtle`), it hashes text and local binaries at native speed without uploading a single byte — ideal for verifying downloaded installer checksums, debugging webhook signatures, or generating content digests.",
+    ],
+    useCases: [
+      "Verify the SHA-256 or SHA-512 checksum of a downloaded ISO, archive, or binary against the publisher's official hash.",
+      "Generate or debug `HMAC-SHA256` webhook signatures for Stripe, GitHub, Shopify, or Slack integrations.",
+      "Produce Subresource Integrity (SRI) Base64 digests (`sha256-...`, `sha384-...`, `sha512-...`) for CDN script tags.",
+      "Compare an expected checksum against all computed algorithms at once to instantly confirm a match.",
+    ],
+    tips: [
+      "Use the Verify / Compare Hash input to paste a checksum from a release page — the tool automatically highlights which algorithm matches.",
+      "Switch output encoding to Base64 when generating Subresource Integrity (`integrity=\"sha384-...\"`) attributes for HTML `<script>` tags.",
+      "Prefer SHA-256 or SHA-512 for security and integrity checks; SHA-1 and CRC-32 are included for legacy compatibility and non-cryptographic checksums.",
+    ],
+    faq: [
+      {
+        question: "Can I hash a file without uploading it to the internet?",
+        answer:
+          "Yes — when you select a file in this tool, your browser reads the bytes from disk into memory and runs `crypto.subtle.digest` locally. The file is never transmitted over the network.",
+      },
+      {
+        question: "What is the difference between a SHA-256 hash and an HMAC-SHA256?",
+        answer:
+          "A plain SHA-256 hash only verifies data integrity (anyone can recompute the hash if they alter the message). An HMAC-SHA256 mixes in a secret key, proving both that the payload wasn't altered and that it was signed by a party holding the secret.",
+      },
+    ],
+  },
+  "developer-tools/json-csv-converter": {
+    intro: [
+      "The JSON ↔ CSV Converter transforms nested JSON arrays into flat, spreadsheet-ready CSV/TSV tables — and parses CSV files back into typed JSON arrays — with live table preview and RFC 4180 quote handling.",
+      "Real-world API responses rarely come as flat key-value objects; they contain nested objects (`user.address.city`) and arrays. This converter flattens nested keys using dot notation on the way to CSV and reconstructs nested JSON objects and primitive types (`number`, `boolean`, `null`) on the way back.",
+    ],
+    useCases: [
+      "Convert JSON API responses or database exports into CSV files that open cleanly in Excel, Google Sheets, or Numbers.",
+      "Turn a spreadsheet CSV export into a clean JSON array for seeding databases, mock fixtures, or API bulk imports.",
+      "Flatten deeply nested JSON objects into dot-notation columns (`customer.plan.tier`) without writing a custom script.",
+      "Switch delimiters between comma (CSV), semicolon (European Excel), tab (TSV), or pipe (`|`) in one click.",
+    ],
+    tips: [
+      "If you give the JSON → CSV converter a wrapper object like `{ \"data\": [...] }`, it automatically locates and extracts the array of records.",
+      "Enable dot-notation unflattening in CSV → JSON mode to turn columns like `address.city` and `address.zip` back into `{ address: { city, zip } }`.",
+      "Use the Tab (TSV) delimiter when you want to copy the output and paste it directly into an open Google Sheet or Excel grid.",
+    ],
+    faq: [
+      {
+        question: "How does the converter handle nested JSON objects when exporting to CSV?",
+        answer:
+          "When nested flattening is enabled, nested keys are joined with dots (for example, `user.name` and `user.email`) so every leaf property gets its own clean column in the CSV header.",
+      },
+      {
+        question: "Does CSV to JSON keep numbers and booleans as proper types?",
+        answer:
+          "Yes — with primitive type parsing enabled (the default), numeric cells become JSON numbers, `true`/`false` become booleans, and empty cells can become `null` instead of everything turning into strings.",
+      },
+    ],
+  },
+  "productivity-tools/pii-redaction-studio": {
+    intro: [
+      "PII Redaction Studio detects and masks personally identifiable information — emails, phone numbers, credit card numbers, SSNs/national IDs, IP addresses, and custom names or secrets — before you share text with AI prompts, support tickets, or external vendors.",
+      "Pasting raw customer logs, contracts, or support transcripts into cloud LLMs or bug trackers is one of the fastest ways to leak sensitive data. Redacting locally in your browser with reversible token placeholders (`[EMAIL_1]`, `[PHONE_1]`) lets you get outside help without exposing real identities.",
+    ],
+    useCases: [
+      "Sanitize logs, stack traces, and database dumps before pasting them into AI coding assistants or public GitHub issues.",
+      "Redact customer names, emails, and phone numbers from support transcripts before using them in training materials.",
+      "Clean contracts and financial text before sharing drafts with external consultants.",
+      "Use consistent numbered placeholders so the structure and relationships in a conversation remain clear after redaction.",
+    ],
+    tips: [
+      "Add project-specific client names, internal domains, or codenames to the custom redaction list before running the pass.",
+      "Numbered tokens (like `[EMAIL_1]` and `[EMAIL_2]`) preserve who-said-what context across multi-turn logs better than uniform black bars.",
+      "Always scan the highlighted preview before copying to catch domain-specific identifiers that don't follow standard regex patterns.",
+    ],
+    faq: [
+      {
+        question: "Does PII Redaction Studio send my unredacted text to a server?",
+        answer:
+          "No — all detection and masking happen 100% locally in your browser, so your raw text never leaves your device.",
+      },
+      {
+        question: "What types of sensitive data are detected automatically?",
+        answer:
+          "It detects email addresses, international and local phone numbers, payment card numbers, national ID / SSN patterns, IPv4/IPv6 addresses, URLs, and any custom terms you specify.",
+      },
+    ],
+  },
 };
 
 export function getToolArticle(tool: ToolDefinition): ToolArticle | null {

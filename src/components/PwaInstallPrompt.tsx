@@ -12,6 +12,9 @@ interface BeforeInstallPromptEvent extends Event {
 type NotificationPermissionState = NotificationPermission | "unsupported";
 
 const BANNER_DISMISS_UNTIL_KEY = "utiliora-pwa-banner-dismiss-until-v1";
+const PAGE_VIEW_COUNT_KEY = "utiliora-pwa-page-views-v1";
+const ENGAGED_PAGE_VIEWS = 3;
+const ENGAGED_DELAY_MS = 45_000;
 const INSTALL_COMPLETED_KEY = "utiliora-pwa-install-completed-v1";
 const NOTIFICATION_OPT_IN_KEY = "utiliora-pwa-notification-opt-in-v1";
 const NOTIFICATION_LAST_SENT_KEY = "utiliora-pwa-notification-last-sent-v1";
@@ -73,6 +76,8 @@ export function PwaInstallPrompt() {
   const [isIosSafari, setIsIosSafari] = useState(false);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermissionState>("unsupported");
   const [status, setStatus] = useState("");
+  // Don't interrupt first-time visitors: only offer install after some engagement.
+  const [engaged, setEngaged] = useState(false);
   const canPromptInstall = Boolean(deferredPrompt);
 
   useEffect(() => {
@@ -97,6 +102,23 @@ export function PwaInstallPrompt() {
     } catch {
       // Ignore storage failures.
     }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let views = 0;
+    try {
+      views = Number(localStorage.getItem(PAGE_VIEW_COUNT_KEY) ?? 0) + 1;
+      localStorage.setItem(PAGE_VIEW_COUNT_KEY, String(views));
+    } catch {
+      // Ignore storage failures.
+    }
+    if (views >= ENGAGED_PAGE_VIEWS) {
+      setEngaged(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setEngaged(true), ENGAGED_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -212,7 +234,7 @@ export function PwaInstallPrompt() {
     setDismissed(true);
     setStatus("");
     try {
-      localStorage.setItem(BANNER_DISMISS_UNTIL_KEY, (Date.now() + 12 * 60 * 60 * 1000).toString());
+      localStorage.setItem(BANNER_DISMISS_UNTIL_KEY, (Date.now() + 7 * 24 * 60 * 60 * 1000).toString());
     } catch {
       // Ignore storage failures.
     }
@@ -221,7 +243,8 @@ export function PwaInstallPrompt() {
   const showInstallControls = !installCompleted && (canPromptInstall || isIosSafari);
   const showNotificationControls =
     notificationPermission !== "granted" && notificationPermission !== "unsupported";
-  const shouldRender = !dismissed && (showInstallControls || showNotificationControls || Boolean(status));
+  const shouldRender =
+    Boolean(status) || (!dismissed && engaged && (showInstallControls || showNotificationControls));
 
   if (!shouldRender) return null;
 

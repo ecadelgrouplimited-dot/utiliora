@@ -1568,6 +1568,55 @@ export function getCalculatorInsights(
         "Protect margins by limiting unbilled admin and revision time.",
       ];
     }
+    case "percentage-calculator": {
+      const percent = toNumber(rawValues.percent, 20);
+      const baseValue = toNumber(rawValues.baseValue, 250);
+      const fromValue = toNumber(rawValues.fromValue, 120);
+      const toValue = toNumber(rawValues.toValue, 156);
+      const partOfBase = (percent / 100) * baseValue;
+      const changePct = fromValue !== 0 ? ((toValue - fromValue) / Math.abs(fromValue)) * 100 : 0;
+      return [
+        `${formatNumber(percent)}% of ${formatNumber(baseValue)} is ${formatNumber(partOfBase)} (adding ${formatNumber(percent)}% gives ${formatNumber(baseValue + partOfBase)}, subtracting gives ${formatNumber(baseValue - partOfBase)}).`,
+        `Moving from ${formatNumber(fromValue)} to ${formatNumber(toValue)} is a ${changePct >= 0 ? "+" : ""}${formatPercent(changePct)} change.`,
+      ];
+    }
+    case "discount-calculator": {
+      const originalPrice = Math.max(0, toNumber(rawValues.originalPrice, 120));
+      const discountPercent = Math.min(100, Math.max(0, toNumber(rawValues.discountPercent, 25)));
+      const extraDiscountPercent = Math.min(100, Math.max(0, toNumber(rawValues.extraDiscountPercent, 10)));
+      const afterFirst = originalPrice * (1 - discountPercent / 100);
+      const afterSecond = afterFirst * (1 - extraDiscountPercent / 100);
+      const effectivePct = originalPrice > 0 ? ((originalPrice - afterSecond) / originalPrice) * 100 : 0;
+      return [
+        `Stacked discounts (${formatPercent(discountPercent)} + ${formatPercent(extraDiscountPercent)}) equal an effective ${formatPercent(effectivePct)} off, not ${formatPercent(discountPercent + extraDiscountPercent)}.`,
+        `Total saved before tax: ${formatMoney(originalPrice - afterSecond)} per item.`,
+      ];
+    }
+    case "tip-calculator": {
+      const billAmount = Math.max(0, toNumber(rawValues.billAmount, 85));
+      const tipPercent = Math.max(0, toNumber(rawValues.tipPercent, 18));
+      const splitCount = Math.max(1, Math.round(toNumber(rawValues.splitCount, 2)));
+      const tipTotal = billAmount * (tipPercent / 100);
+      return [
+        `At ${formatPercent(tipPercent)}, the tip is ${formatMoney(tipTotal)} (${formatMoney(tipTotal / splitCount)} per person across ${splitCount}).`,
+        `Comparing standard tiers: 15% = ${formatMoney(billAmount * 0.15)}, 18% = ${formatMoney(billAmount * 0.18)}, 20% = ${formatMoney(billAmount * 0.2)}.`,
+      ];
+    }
+    case "gpa-calculator": {
+      const currentGpa = Math.min(5, Math.max(0, toNumber(rawValues.currentGpa, 3.4)));
+      const currentCredits = Math.max(0, toNumber(rawValues.currentCredits, 60));
+      const targetGpa = Math.min(5, Math.max(0, toNumber(rawValues.targetGpa, 3.6)));
+      const futureCredits = Math.max(1, toNumber(rawValues.futureCredits, 15));
+      const totalCurrentPoints = currentGpa * currentCredits;
+      const neededPoints = targetGpa * (currentCredits + futureCredits) - totalCurrentPoints;
+      const neededGpa = neededPoints / futureCredits;
+      return [
+        neededGpa <= 4.0
+          ? `To reach a ${formatNumber(targetGpa)} cumulative GPA in ${formatNumber(futureCredits)} more credits, you need an average GPA of ${formatNumber(Math.max(0, neededGpa))}.`
+          : `Reaching ${formatNumber(targetGpa)} in ${formatNumber(futureCredits)} credits would require a ${formatNumber(neededGpa)} GPA — spread the goal across more credits.`,
+        "Higher-credit courses move your cumulative GPA faster than 1- or 2-credit electives.",
+      ];
+    }
     default:
       return ["Adjust inputs to explore scenarios and compare outcomes."];
   }
@@ -1980,6 +2029,152 @@ export function runCalculator(
         { label: "Target Hourly Rate", value: formatMoney(hourlyRate) },
         { label: "Target Day Rate (8h)", value: formatMoney(hourlyRate * 8) },
         { label: "Required Monthly Revenue", value: formatMoney(requiredRevenue) },
+      ];
+    }
+    case "percentage-calculator": {
+      const percent = toNumber(rawValues.percent, 20);
+      const baseValue = toNumber(rawValues.baseValue, 250);
+      const fromValue = toNumber(rawValues.fromValue, 120);
+      const toValue = toNumber(rawValues.toValue, 156);
+
+      const percentOfValue = (percent / 100) * baseValue;
+      const afterIncrease = baseValue + percentOfValue;
+      const afterDecrease = baseValue - percentOfValue;
+      const whatPercent = baseValue !== 0 ? (fromValue / baseValue) * 100 : 0;
+      const pctChange = fromValue !== 0 ? ((toValue - fromValue) / Math.abs(fromValue)) * 100 : 0;
+      const avgMidpoint = (Math.abs(fromValue) + Math.abs(toValue)) / 2;
+      const pctDifference = avgMidpoint !== 0 ? (Math.abs(toValue - fromValue) / avgMidpoint) * 100 : 0;
+      const reverseOriginal = 1 + percent / 100 !== 0 ? baseValue / (1 + percent / 100) : 0;
+
+      return [
+        {
+          label: `${formatNumber(percent)}% of ${formatNumber(baseValue)}`,
+          value: formatNumber(percentOfValue),
+          hint: `Formula: (${formatNumber(percent)} ÷ 100) × ${formatNumber(baseValue)}`,
+        },
+        {
+          label: `${formatNumber(baseValue)} + ${formatNumber(percent)}% (Increase)`,
+          value: formatNumber(afterIncrease),
+        },
+        {
+          label: `${formatNumber(baseValue)} − ${formatNumber(percent)}% (Decrease)`,
+          value: formatNumber(afterDecrease),
+        },
+        {
+          label: `${formatNumber(fromValue)} is what % of ${formatNumber(baseValue)}?`,
+          value: formatPercent(whatPercent),
+        },
+        {
+          label: `% Change (${formatNumber(fromValue)} → ${formatNumber(toValue)})`,
+          value: `${pctChange >= 0 ? "+" : ""}${formatPercent(pctChange)}`,
+          hint: `Difference: ${toValue - fromValue >= 0 ? "+" : ""}${formatNumber(toValue - fromValue)}`,
+        },
+        {
+          label: `% Difference (|${formatNumber(fromValue)} − ${formatNumber(toValue)}| / avg)`,
+          value: formatPercent(pctDifference),
+        },
+        {
+          label: `Value before +${formatNumber(percent)}% (Reverse %)`,
+          value: formatNumber(reverseOriginal),
+        },
+      ];
+    }
+    case "discount-calculator": {
+      const originalPrice = Math.max(0, toNumber(rawValues.originalPrice, 120));
+      const discountPercent = Math.min(100, Math.max(0, toNumber(rawValues.discountPercent, 25)));
+      const extraDiscountPercent = Math.min(100, Math.max(0, toNumber(rawValues.extraDiscountPercent, 0)));
+      const flatCoupon = Math.max(0, toNumber(rawValues.flatCoupon, 0));
+      const salesTaxPercent = Math.max(0, toNumber(rawValues.salesTaxPercent, 0));
+      const quantity = Math.max(1, Math.round(toNumber(rawValues.quantity, 1)));
+
+      const grossSubtotal = originalPrice * quantity;
+      const afterFirstDiscount = grossSubtotal * (1 - discountPercent / 100);
+      const afterSecondDiscount = afterFirstDiscount * (1 - extraDiscountPercent / 100);
+      const netBeforeTax = Math.max(0, afterSecondDiscount - flatCoupon);
+      const totalSaved = Math.max(0, grossSubtotal - netBeforeTax);
+      const effectiveDiscountPct = grossSubtotal > 0 ? (totalSaved / grossSubtotal) * 100 : 0;
+      const taxAmount = netBeforeTax * (salesTaxPercent / 100);
+      const finalOutTheDoor = netBeforeTax + taxAmount;
+      const finalPerItem = finalOutTheDoor / quantity;
+
+      return [
+        { label: "Final Price (Total)", value: formatMoney(finalOutTheDoor) },
+        { label: "Total You Save", value: formatMoney(totalSaved) },
+        { label: "Effective Combined Discount", value: formatPercent(effectiveDiscountPct) },
+        { label: "Sale Subtotal (Before Tax)", value: formatMoney(netBeforeTax) },
+        { label: "Sales Tax", value: formatMoney(taxAmount) },
+        { label: "Final Price per Item", value: formatMoney(finalPerItem) },
+      ];
+    }
+    case "tip-calculator": {
+      const billAmount = Math.max(0, toNumber(rawValues.billAmount, 85));
+      const tipPercent = Math.max(0, toNumber(rawValues.tipPercent, 18));
+      const taxPercent = Math.max(0, toNumber(rawValues.taxPercent, 8));
+      const splitCount = Math.max(1, Math.round(toNumber(rawValues.splitCount, 2)));
+      const tipOnTax = String(rawValues.tipOnTax ?? "no").toLowerCase() === "yes";
+
+      const taxAmount = billAmount * (taxPercent / 100);
+      const tipBase = tipOnTax ? billAmount + taxAmount : billAmount;
+      const tipAmount = tipBase * (tipPercent / 100);
+      const totalBill = billAmount + taxAmount + tipAmount;
+      const perPersonTotal = totalBill / splitCount;
+      const perPersonTip = tipAmount / splitCount;
+      const roundedPerPerson = Math.ceil(perPersonTotal);
+
+      return [
+        { label: "Tip Amount", value: formatMoney(tipAmount) },
+        { label: "Total Bill (with Tip & Tax)", value: formatMoney(totalBill) },
+        { label: `Total per Person (${splitCount})`, value: formatMoney(perPersonTotal) },
+        { label: "Tip per Person", value: formatMoney(perPersonTip) },
+        { label: "Tax Amount", value: formatMoney(taxAmount) },
+        { label: "Rounded-Up per Person", value: formatMoney(roundedPerPerson) },
+      ];
+    }
+    case "gpa-calculator": {
+      const currentGpa = Math.min(5, Math.max(0, toNumber(rawValues.currentGpa, 3.4)));
+      const currentCredits = Math.max(0, toNumber(rawValues.currentCredits, 60));
+      const course1Grade = Math.min(5, Math.max(0, toNumber(rawValues.course1Grade, 4.0)));
+      const course1Credits = Math.max(0, toNumber(rawValues.course1Credits, 4));
+      const course2Grade = Math.min(5, Math.max(0, toNumber(rawValues.course2Grade, 3.7)));
+      const course2Credits = Math.max(0, toNumber(rawValues.course2Credits, 3));
+      const course3Grade = Math.min(5, Math.max(0, toNumber(rawValues.course3Grade, 3.3)));
+      const course3Credits = Math.max(0, toNumber(rawValues.course3Credits, 3));
+      const course4Grade = Math.min(5, Math.max(0, toNumber(rawValues.course4Grade, 4.0)));
+      const course4Credits = Math.max(0, toNumber(rawValues.course4Credits, 3));
+      const targetGpa = Math.min(5, Math.max(0, toNumber(rawValues.targetGpa, 3.6)));
+      const futureCredits = Math.max(1, toNumber(rawValues.futureCredits, 15));
+
+      const termCredits = course1Credits + course2Credits + course3Credits + course4Credits;
+      const termPoints =
+        course1Grade * course1Credits +
+        course2Grade * course2Credits +
+        course3Grade * course3Credits +
+        course4Grade * course4Credits;
+      const termGpa = termCredits > 0 ? termPoints / termCredits : 0;
+
+      const totalCredits = currentCredits + termCredits;
+      const totalPoints = currentGpa * currentCredits + termPoints;
+      const newCumulativeGpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+      const gpaDelta = newCumulativeGpa - currentGpa;
+
+      const requiredPointsForTarget = targetGpa * (totalCredits + futureCredits) - totalPoints;
+      const requiredFutureGpa = requiredPointsForTarget / futureCredits;
+
+      return [
+        { label: "Semester / Term GPA", value: formatNumber(termGpa) },
+        { label: "New Cumulative GPA", value: formatNumber(newCumulativeGpa) },
+        { label: "Cumulative GPA Change", value: `${gpaDelta >= 0 ? "+" : ""}${formatNumber(gpaDelta)}` },
+        { label: "Total Completed Credits", value: formatNumber(totalCredits) },
+        { label: "Total Quality Points", value: formatNumber(totalPoints) },
+        {
+          label: `Required GPA over next ${formatNumber(futureCredits)} credits for ${formatNumber(targetGpa)}`,
+          value:
+            requiredFutureGpa <= 0
+              ? "Already achieved"
+              : requiredFutureGpa <= 4.0
+                ? formatNumber(requiredFutureGpa)
+                : `${formatNumber(requiredFutureGpa)} (Needs more credits)`,
+        },
       ];
     }
     default:

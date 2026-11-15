@@ -309,6 +309,77 @@ const calculators: ToolDefinition[] = [
     engine: { kind: "calculator", id: "freelance-rate-calculator" },
     faq: baseFaq("Freelance Rate Calculator"),
   },
+  {
+    slug: "percentage-calculator",
+    category: "calculators",
+    title: "Percentage Calculator",
+    summary: "Calculate X% of Y, what percent X is of Y, percentage increase/decrease, and percentage difference.",
+    description:
+      "Solve every percentage question in one view: find a percentage of a number, calculate percentage change, compare two values, and work backward from a post-change total.",
+    keywords: [
+      "percentage calculator",
+      "percent calculator",
+      "what is x percent of y",
+      "percentage increase calculator",
+      "percentage decrease calculator",
+      "percentage change calculator",
+      "percentage difference calculator",
+    ],
+    engine: { kind: "calculator", id: "percentage-calculator" },
+    faq: baseFaq("Percentage Calculator"),
+  },
+  {
+    slug: "discount-calculator",
+    category: "calculators",
+    title: "Discount Calculator (% Off & Sale Price)",
+    summary: "Calculate sale price, total savings, stacked coupon discounts, and sales tax in seconds.",
+    description:
+      "Find the exact final price after single or double stacked percentage discounts, flat promo codes, and local sales tax.",
+    keywords: [
+      "discount calculator",
+      "percent off calculator",
+      "sale price calculator",
+      "20 percent off calculator",
+      "double discount calculator",
+      "stacked coupon calculator",
+    ],
+    engine: { kind: "calculator", id: "discount-calculator" },
+    faq: baseFaq("Discount Calculator"),
+  },
+  {
+    slug: "tip-calculator",
+    category: "calculators",
+    title: "Tip Calculator & Bill Splitter",
+    summary: "Calculate restaurant tips, pre-tax vs post-tax gratuities, and per-person bill splits.",
+    description:
+      "Quickly compute tip amounts, compare 15% / 18% / 20% gratuity tiers, include sales tax, and split the total bill evenly across any group size.",
+    keywords: [
+      "tip calculator",
+      "bill splitter",
+      "split bill calculator",
+      "restaurant tip calculator",
+      "gratuity calculator",
+    ],
+    engine: { kind: "calculator", id: "tip-calculator" },
+    faq: baseFaq("Tip Calculator"),
+  },
+  {
+    slug: "gpa-calculator",
+    category: "calculators",
+    title: "GPA Calculator (Semester & Cumulative)",
+    summary: "Calculate term GPA, cumulative college/high-school GPA, and required grades to reach your target GPA.",
+    description:
+      "Combine your current cumulative GPA and credit hours with this semester's courses, and see the exact future GPA needed to reach Dean's List or graduation honors.",
+    keywords: [
+      "gpa calculator",
+      "college gpa calculator",
+      "cumulative gpa calculator",
+      "semester gpa calculator",
+      "grade point average calculator",
+    ],
+    engine: { kind: "calculator", id: "gpa-calculator" },
+    faq: baseFaq("GPA Calculator"),
+  },
 ];
 
 const converterDefinitions: ToolDefinition[] = [
@@ -882,6 +953,25 @@ const seoTools: ToolDefinition[] = [
     engine: { kind: "text-tool", id: "lorem-ipsum-generator" },
     faq: baseFaq("Lorem Ipsum Generator"),
   },
+  {
+    slug: "case-converter",
+    category: "seo-tools",
+    title: "Case Converter & Text Cleaner",
+    summary: "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case.",
+    description:
+      "Transform headlines, paragraphs, and code identifiers across 13 case formats, remove extra spaces or duplicate lines, and clean pasted text in one click.",
+    keywords: [
+      "case converter",
+      "title case converter",
+      "uppercase to lowercase",
+      "sentence case converter",
+      "camelcase converter",
+      "snake_case converter",
+      "text cleaner",
+    ],
+    engine: { kind: "text-tool", id: "case-converter" },
+    faq: baseFaq("Case Converter & Text Cleaner"),
+  },
 ];
 
 const imageTools: ToolDefinition[] = [
@@ -970,6 +1060,58 @@ const imageTools: ToolDefinition[] = [
     keywords: ["png to webp", "convert webp", "image optimization"],
     engine: { kind: "image-tool", id: "png-to-webp" },
     faq: baseFaq("PNG to WebP Converter"),
+  },
+  {
+    slug: "webp-to-png-converter",
+    category: "image-tools",
+    title: "WebP to PNG Converter",
+    summary: "Convert WebP images into universal lossless PNG files in your browser with full transparency preserved.",
+    description:
+      "Turn downloaded WebP images into standard PNG files privately in your browser with zero server uploads and instant preview.",
+    keywords: [
+      "webp to png",
+      "convert webp to png",
+      "webp to png converter",
+      "turn webp into png",
+      "transparent webp to png",
+    ],
+    engine: { kind: "image-tool", id: "webp-to-png" },
+    faq: baseFaq("WebP to PNG Converter"),
+  },
+  {
+    slug: "webp-to-jpg-converter",
+    category: "image-tools",
+    title: "WebP to JPG Converter",
+    summary: "Convert WebP files into universally compatible JPG images in your browser with quality control.",
+    description:
+      "Convert WebP photos and graphics to standard JPEG format client-side with adjustable compression quality and automatic white background fill.",
+    keywords: [
+      "webp to jpg",
+      "convert webp to jpg",
+      "webp to jpeg converter",
+      "change webp to jpg",
+      "webp image converter",
+    ],
+    engine: { kind: "image-tool", id: "webp-to-jpg" },
+    faq: baseFaq("WebP to JPG Converter"),
+  },
+  {
+    slug: "svg-to-png-converter",
+    category: "image-tools",
+    title: "SVG to PNG Converter",
+    summary: "Render vector SVG files or raw SVG code into crisp high-DPI PNG, WebP, or JPG images.",
+    description:
+      "Upload an SVG file or paste SVG markup, choose 1x–4x Retina scale, customize dimensions and background transparency, and export high-resolution PNG, WebP, or JPG files.",
+    keywords: [
+      "svg to png",
+      "svg to png converter",
+      "convert svg to png",
+      "svg to webp",
+      "svg rasterizer",
+      "vector to png",
+    ],
+    engine: { kind: "image-tool", id: "svg-to-png" },
+    faq: baseFaq("SVG to PNG Converter"),
   },
   {
     slug: "image-cropper",
@@ -1284,6 +1426,78 @@ const developerTools: ToolDefinition[] = [
     keywords: ["dns propagation checker", "dns propagation", "global dns check", "dns resolver compare"],
     engine: { kind: "developer-tool", id: "dns-propagation-checker" },
     faq: baseFaq("DNS Propagation Checker"),
+  },
+  {
+    slug: "jwt-decoder",
+    category: "developer-tools",
+    title: "JWT Decoder & Inspector",
+    summary: "Decode JSON Web Tokens client-side, inspect header and payload claims, check expiry, and verify HMAC signatures.",
+    description:
+      "Inspect JWT headers, payloads, human-readable expiration timestamps, security risks, and HS256/HS384/HS512 signatures 100% in your browser without sending tokens to a server.",
+    keywords: [
+      "jwt decoder",
+      "jwt debugger",
+      "decode jwt token",
+      "json web token inspector",
+      "jwt claim checker",
+      "jwt expiration checker",
+    ],
+    engine: { kind: "developer-tool", id: "jwt-decoder" },
+    faq: baseFaq("JWT Decoder & Inspector"),
+  },
+  {
+    slug: "regex-tester",
+    category: "developer-tools",
+    title: "Regex Tester & Debugger",
+    summary: "Test regular expressions live with match highlighting, capture group extraction, replace preview, and code snippets.",
+    description:
+      "Build and debug regular expressions with real-time match tables, named capture group inspection, replacement testing, common pattern presets, and JavaScript/Python/Go code generation.",
+    keywords: [
+      "regex tester",
+      "regular expression tester",
+      "regex debugger",
+      "online regex matcher",
+      "regex replace tester",
+      "regex capture groups",
+    ],
+    engine: { kind: "developer-tool", id: "regex-tester" },
+    faq: baseFaq("Regex Tester & Debugger"),
+  },
+  {
+    slug: "hash-generator",
+    category: "developer-tools",
+    title: "Hash & Checksum Generator (SHA-256, SHA-512, SHA-1, HMAC)",
+    summary: "Generate SHA-256, SHA-512, SHA-384, SHA-1, CRC32, and HMAC digests for text or files in your browser.",
+    description:
+      "Compute cryptographic hashes and file checksums locally using the browser Web Crypto API, sign HMAC payloads, and verify expected file digests without uploading files.",
+    keywords: [
+      "sha256 generator",
+      "hash generator",
+      "file checksum calculator",
+      "hmac generator",
+      "sha512 hash",
+      "sha1 checksum",
+      "crc32 calculator",
+    ],
+    engine: { kind: "developer-tool", id: "hash-generator" },
+    faq: baseFaq("Hash & Checksum Generator"),
+  },
+  {
+    slug: "json-csv-converter",
+    category: "developer-tools",
+    title: "JSON to CSV & CSV to JSON Converter",
+    summary: "Convert JSON arrays to CSV spreadsheets or transform CSV tables into structured JSON with nested object flattening.",
+    description:
+      "Bidirectional JSON and CSV converter with dot-notation nested key flattening, custom delimiters (comma, semicolon, tab, pipe), live table preview, and instant file download.",
+    keywords: [
+      "json to csv",
+      "csv to json",
+      "json to csv converter",
+      "convert csv to json online",
+      "flatten json to csv",
+    ],
+    engine: { kind: "developer-tool", id: "json-csv-converter" },
+    faq: baseFaq("JSON to CSV & CSV to JSON Converter"),
   },
 ];
 
@@ -1640,24 +1854,77 @@ export function getToolByCategoryAndSlug(category: string, slug: string): ToolDe
 }
 
 export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition[] {
-  const sameCategory = getToolsByCategory(tool.category).filter((candidate) => candidate.slug !== tool.slug);
-  if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
-
-  const extra = getAllTools().filter(
-    (candidate) => candidate.slug !== tool.slug && candidate.category !== tool.category,
+  const stopWords = new Set(["to", "and", "the", "for", "with", "in", "of", "online", "free", "tool", "calculator", "converter", "generator"]);
+  const sourceTokens = new Set(
+    `${tool.title} ${tool.keywords.join(" ")}`
+      .toLowerCase()
+      .split(/[\s\-_/(),.]+/)
+      .filter((token) => token.length > 2 && !stopWords.has(token)),
   );
 
-  return [...sameCategory, ...extra].slice(0, limit);
+  const scored = TOOLS.filter((candidate) => !(candidate.category === tool.category && candidate.slug === tool.slug)).map((candidate) => {
+    let score = 0;
+    if (candidate.category === tool.category) score += 15;
+    if (candidate.engine.kind === tool.engine.kind) score += 8;
+
+    const candidateTokens = `${candidate.title} ${candidate.keywords.join(" ")} ${candidate.summary}`
+      .toLowerCase()
+      .split(/[\s\-_/(),.]+/)
+      .filter((token) => token.length > 2 && !stopWords.has(token));
+
+    const matched = new Set<string>();
+    for (const token of candidateTokens) {
+      if (sourceTokens.has(token) && !matched.has(token)) {
+        matched.add(token);
+        score += 10;
+      }
+    }
+
+    return { candidate, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.candidate.title.localeCompare(b.candidate.title));
+  return scored.slice(0, limit).map((entry) => entry.candidate);
 }
 
 export function searchTools(query: string): ToolDefinition[] {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return getAllTools();
-  return getAllTools().filter((tool) => {
+
+  const tokens = normalized.split(/[\s\-_/]+/).filter(Boolean);
+  if (tokens.length === 0) return getAllTools();
+
+  const scored: Array<{ tool: ToolDefinition; score: number }> = [];
+
+  for (const tool of TOOLS) {
     const category = getCategory(tool.category)?.title ?? "";
-    const haystack = `${tool.title} ${tool.summary} ${tool.description} ${category} ${tool.keywords.join(" ")}`
-      .toLowerCase()
-      .trim();
-    return haystack.includes(normalized);
-  });
+    const titleLower = tool.title.toLowerCase();
+    const slugLower = tool.slug.replace(/-/g, " ").toLowerCase();
+    const keywordsLower = tool.keywords.join(" ").toLowerCase();
+    const summaryLower = tool.summary.toLowerCase();
+    const haystack = `${titleLower} ${slugLower} ${summaryLower} ${tool.description.toLowerCase()} ${category.toLowerCase()} ${keywordsLower}`;
+
+    if (!tokens.every((token) => haystack.includes(token))) {
+      continue;
+    }
+
+    let score = 10;
+    if (titleLower === normalized || slugLower === normalized) score += 100;
+    if (titleLower.startsWith(normalized)) score += 60;
+    if (titleLower.includes(normalized)) score += 45;
+    if (tool.keywords.some((kw) => kw.toLowerCase() === normalized)) score += 55;
+    if (keywordsLower.includes(normalized)) score += 30;
+    if (summaryLower.includes(normalized)) score += 18;
+
+    for (const token of tokens) {
+      if (titleLower.includes(token)) score += 14;
+      if (keywordsLower.includes(token)) score += 8;
+    }
+
+    scored.push({ tool, score });
+  }
+
+  return scored
+    .sort((a, b) => b.score - a.score || a.tool.title.localeCompare(b.tool.title))
+    .map((item) => item.tool);
 }

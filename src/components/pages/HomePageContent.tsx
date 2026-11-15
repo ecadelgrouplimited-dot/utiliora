@@ -104,13 +104,35 @@ export function HomePageContent({
             <article key={category.slug} className="category-card">
               <h2>
                 <CategoryIcon category={category.slug} size={16} />
-                <a href={`/${category.slug}`}>{title}</a>
+                <Link href={`/${category.slug}`}>{title}</Link>
               </h2>
               <p>{description}</p>
               <small>{t("home.tools_available", { count }, `${count} tools available`)}</small>
             </article>
           );
         })}
+      </section>
+
+      <section className="content-block info-card">
+        <div className="section-head">
+          <h2>Popular instant unit converters</h2>
+          <Link href="/converters">See all converters</Link>
+        </div>
+        <p>One-click unit conversions with exact formulas and reference tables.</p>
+        <div className="chip-row">
+          <Link className="chip-link" href="/converters/cm-to-feet">cm to feet</Link>
+          <Link className="chip-link" href="/converters/feet-to-cm">feet to cm</Link>
+          <Link className="chip-link" href="/converters/kg-to-lbs">kg to lbs</Link>
+          <Link className="chip-link" href="/converters/lbs-to-kg">lbs to kg</Link>
+          <Link className="chip-link" href="/converters/celsius-to-fahrenheit">°C to °F</Link>
+          <Link className="chip-link" href="/converters/fahrenheit-to-celsius">°F to °C</Link>
+          <Link className="chip-link" href="/converters/acres-to-hectares">acres to hectares</Link>
+          <Link className="chip-link" href="/converters/km-to-miles">km to miles</Link>
+          <Link className="chip-link" href="/converters/inches-to-cm">inches to cm</Link>
+          <Link className="chip-link" href="/converters/liters-to-gallons">liters to gallons</Link>
+          <Link className="chip-link" href="/converters/gb-to-mb">GB to MB</Link>
+          <Link className="chip-link" href="/converters/bar-to-psi">bar to psi</Link>
+        </div>
       </section>
 
       <section>

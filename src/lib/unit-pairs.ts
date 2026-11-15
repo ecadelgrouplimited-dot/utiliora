@@ -42,6 +42,9 @@ const UNIT_PAIRS: UnitPairDefinition[] = [
   pair({ slug: "stone-to-kg", quantity: "weight", fromUnit: "stone", toUnit: "kilogram", fromName: "stone", toName: "kilograms", fromAbbr: "st", toAbbr: "kg", keywords: ["stone to kilograms", "st to kg", "body weight stone to kg"], tableValues: SMALL }),
   pair({ slug: "kg-to-stone", quantity: "weight", fromUnit: "kilogram", toUnit: "stone", fromName: "kilograms", toName: "stone", fromAbbr: "kg", toAbbr: "st", keywords: ["kilograms to stone", "kg to st", "body weight kg to stone"] }),
   pair({ slug: "stone-to-pounds", quantity: "weight", fromUnit: "stone", toUnit: "pound", fromName: "stone", toName: "pounds", fromAbbr: "st", toAbbr: "lb", keywords: ["stone to lbs", "st to lb"], tableValues: SMALL }),
+  pair({ slug: "pounds-to-stone", quantity: "weight", fromUnit: "pound", toUnit: "stone", fromName: "pounds", toName: "stone", fromAbbr: "lb", toAbbr: "st", keywords: ["lbs to stone", "lb to st", "body weight pounds to stone"] }),
+  pair({ slug: "kg-to-grams", quantity: "weight", fromUnit: "kilogram", toUnit: "gram", fromName: "kilograms", toName: "grams", fromAbbr: "kg", toAbbr: "g", keywords: ["kg to g", "kilograms to grams", "kilos to grams"], tableValues: SMALL }),
+  pair({ slug: "grams-to-kg", quantity: "weight", fromUnit: "gram", toUnit: "kilogram", fromName: "grams", toName: "kilograms", fromAbbr: "g", toAbbr: "kg", keywords: ["g to kg", "grams to kilograms", "grams to kilos"], tableValues: BIG }),
 
   // Length
   pair({ slug: "cm-to-inches", quantity: "length", fromUnit: "centimeter", toUnit: "inch", fromName: "centimeters", toName: "inches", fromAbbr: "cm", toAbbr: "in", keywords: ["centimeters to inches", "cm to in"] }),
@@ -58,6 +61,16 @@ const UNIT_PAIRS: UnitPairDefinition[] = [
   pair({ slug: "cm-to-feet", quantity: "length", fromUnit: "centimeter", toUnit: "foot", fromName: "centimeters", toName: "feet", fromAbbr: "cm", toAbbr: "ft", keywords: ["centimeters to feet", "height cm to feet"] }),
   pair({ slug: "feet-to-inches", quantity: "length", fromUnit: "foot", toUnit: "inch", fromName: "feet", toName: "inches", fromAbbr: "ft", toAbbr: "in", keywords: ["ft to in", "foot to inches"], tableValues: SMALL }),
   pair({ slug: "inches-to-feet", quantity: "length", fromUnit: "inch", toUnit: "foot", fromName: "inches", toName: "feet", fromAbbr: "in", toAbbr: "ft", keywords: ["in to ft", "inch to feet"] }),
+  pair({ slug: "km-to-meters", quantity: "length", fromUnit: "kilometer", toUnit: "meter", fromName: "kilometers", toName: "meters", fromAbbr: "km", toAbbr: "m", keywords: ["km to m", "kilometers to metres"], tableValues: SMALL }),
+  pair({ slug: "meters-to-km", quantity: "length", fromUnit: "meter", toUnit: "kilometer", fromName: "meters", toName: "kilometers", fromAbbr: "m", toAbbr: "km", keywords: ["m to km", "metres to kilometers"], tableValues: BIG }),
+  pair({ slug: "cm-to-meters", quantity: "length", fromUnit: "centimeter", toUnit: "meter", fromName: "centimeters", toName: "meters", fromAbbr: "cm", toAbbr: "m", keywords: ["cm to m", "centimeters to metres"] }),
+  pair({ slug: "meters-to-cm", quantity: "length", fromUnit: "meter", toUnit: "centimeter", fromName: "meters", toName: "centimeters", fromAbbr: "m", toAbbr: "cm", keywords: ["m to cm", "metres to centimeters"], tableValues: SMALL }),
+  pair({ slug: "mm-to-cm", quantity: "length", fromUnit: "millimeter", toUnit: "centimeter", fromName: "millimeters", toName: "centimeters", fromAbbr: "mm", toAbbr: "cm", keywords: ["millimeters to centimeters", "mm to cm"], tableValues: SMALL }),
+  pair({ slug: "cm-to-mm", quantity: "length", fromUnit: "centimeter", toUnit: "millimeter", fromName: "centimeters", toName: "millimeters", fromAbbr: "cm", toAbbr: "mm", keywords: ["centimeters to millimeters", "cm to mm"], tableValues: SMALL }),
+  pair({ slug: "yards-to-feet", quantity: "length", fromUnit: "yard", toUnit: "foot", fromName: "yards", toName: "feet", fromAbbr: "yd", toAbbr: "ft", keywords: ["yd to ft", "yards to feet"], tableValues: SMALL }),
+  pair({ slug: "feet-to-yards", quantity: "length", fromUnit: "foot", toUnit: "yard", fromName: "feet", toName: "yards", fromAbbr: "ft", toAbbr: "yd", keywords: ["ft to yd", "feet to yards"] }),
+  pair({ slug: "miles-to-feet", quantity: "length", fromUnit: "mile", toUnit: "foot", fromName: "miles", toName: "feet", fromAbbr: "mi", toAbbr: "ft", keywords: ["mi to ft", "miles in feet"], tableValues: SMALL }),
+  pair({ slug: "feet-to-miles", quantity: "length", fromUnit: "foot", toUnit: "mile", fromName: "feet", toName: "miles", fromAbbr: "ft", toAbbr: "mi", keywords: ["ft to mi", "feet in miles"], tableValues: BIG }),
 
   // Temperature
   pair({ slug: "celsius-to-fahrenheit", quantity: "temperature", fromUnit: "c", toUnit: "f", fromName: "Celsius", toName: "Fahrenheit", fromAbbr: "°C", toAbbr: "°F", keywords: ["c to f", "centigrade to fahrenheit", "degrees celsius to fahrenheit"], tableValues: TEMPS }),
@@ -73,25 +86,40 @@ const UNIT_PAIRS: UnitPairDefinition[] = [
   pair({ slug: "teaspoons-to-ml", quantity: "volume", fromUnit: "teaspoon-us", toUnit: "milliliter", fromName: "US teaspoons", toName: "milliliters", fromAbbr: "tsp", toAbbr: "mL", keywords: ["tsp to ml", "teaspoon to milliliters"], tableValues: SMALL }),
   pair({ slug: "tablespoons-to-ml", quantity: "volume", fromUnit: "tablespoon-us", toUnit: "milliliter", fromName: "US tablespoons", toName: "milliliters", fromAbbr: "tbsp", toAbbr: "mL", keywords: ["tbsp to ml", "tablespoon to milliliters"], tableValues: SMALL }),
   pair({ slug: "tablespoons-to-teaspoons", quantity: "volume", fromUnit: "tablespoon-us", toUnit: "teaspoon-us", fromName: "US tablespoons", toName: "US teaspoons", fromAbbr: "tbsp", toAbbr: "tsp", keywords: ["tbsp to tsp", "tablespoon to teaspoon"], tableValues: SMALL }),
+  pair({ slug: "teaspoons-to-tablespoons", quantity: "volume", fromUnit: "teaspoon-us", toUnit: "tablespoon-us", fromName: "US teaspoons", toName: "US tablespoons", fromAbbr: "tsp", toAbbr: "tbsp", keywords: ["tsp to tbsp", "teaspoon to tablespoon"], tableValues: SMALL }),
+  pair({ slug: "cups-to-tablespoons", quantity: "volume", fromUnit: "cup-us", toUnit: "tablespoon-us", fromName: "US cups", toName: "US tablespoons", fromAbbr: "cup", toAbbr: "tbsp", keywords: ["cup to tbsp", "cups in tablespoons"], tableValues: SMALL }),
+  pair({ slug: "tablespoons-to-cups", quantity: "volume", fromUnit: "tablespoon-us", toUnit: "cup-us", fromName: "US tablespoons", toName: "US cups", fromAbbr: "tbsp", toAbbr: "cup", keywords: ["tbsp to cup", "tablespoons in cups"], tableValues: SMALL }),
   pair({ slug: "cups-to-oz", quantity: "volume", fromUnit: "cup-us", toUnit: "fluid-ounce-us", fromName: "US cups", toName: "US fluid ounces", fromAbbr: "cup", toAbbr: "fl oz", keywords: ["cups to ounces", "cup to fl oz"], tableValues: SMALL }),
   pair({ slug: "oz-to-cups", quantity: "volume", fromUnit: "fluid-ounce-us", toUnit: "cup-us", fromName: "US fluid ounces", toName: "US cups", fromAbbr: "fl oz", toAbbr: "cup", keywords: ["ounces to cups", "fl oz to cup"], tableValues: SMALL }),
   pair({ slug: "liters-to-ml", quantity: "volume", fromUnit: "liter", toUnit: "milliliter", fromName: "liters", toName: "milliliters", fromAbbr: "L", toAbbr: "mL", keywords: ["litres to ml", "l to ml"], tableValues: SMALL }),
   pair({ slug: "ml-to-liters", quantity: "volume", fromUnit: "milliliter", toUnit: "liter", fromName: "milliliters", toName: "liters", fromAbbr: "mL", toAbbr: "L", keywords: ["ml to litres", "ml to l"], tableValues: BIG }),
+  pair({ slug: "liters-to-cups", quantity: "volume", fromUnit: "liter", toUnit: "cup-us", fromName: "liters", toName: "US cups", fromAbbr: "L", toAbbr: "cup", keywords: ["litres to cups", "l to cups"], tableValues: SMALL }),
+  pair({ slug: "cups-to-liters", quantity: "volume", fromUnit: "cup-us", toUnit: "liter", fromName: "US cups", toName: "liters", fromAbbr: "cup", toAbbr: "L", keywords: ["cups to litres", "cup to l"], tableValues: SMALL }),
 
   // Speed
   pair({ slug: "kph-to-mph", quantity: "speed", fromUnit: "kph", toUnit: "mph", fromName: "kilometers per hour", toName: "miles per hour", fromAbbr: "km/h", toAbbr: "mph", keywords: ["kmh to mph", "kph to mph"] }),
   pair({ slug: "mph-to-kph", quantity: "speed", fromUnit: "mph", toUnit: "kph", fromName: "miles per hour", toName: "kilometers per hour", fromAbbr: "mph", toAbbr: "km/h", keywords: ["mph to kmh", "mph to km/h"] }),
   pair({ slug: "knots-to-mph", quantity: "speed", fromUnit: "knot", toUnit: "mph", fromName: "knots", toName: "miles per hour", fromAbbr: "kn", toAbbr: "mph", keywords: ["knot to mph", "nautical speed to mph"] }),
   pair({ slug: "mph-to-knots", quantity: "speed", fromUnit: "mph", toUnit: "knot", fromName: "miles per hour", toName: "knots", fromAbbr: "mph", toAbbr: "kn", keywords: ["mph to knot", "mph to nautical"] }),
+  pair({ slug: "mps-to-kph", quantity: "speed", fromUnit: "mps", toUnit: "kph", fromName: "meters per second", toName: "kilometers per hour", fromAbbr: "m/s", toAbbr: "km/h", keywords: ["m/s to km/h", "meters per second to kmh"], tableValues: SMALL }),
+  pair({ slug: "kph-to-mps", quantity: "speed", fromUnit: "kph", toUnit: "mps", fromName: "kilometers per hour", toName: "meters per second", fromAbbr: "km/h", toAbbr: "m/s", keywords: ["km/h to m/s", "kmh to meters per second"] }),
 
   // Temperature (Kelvin)
   pair({ slug: "celsius-to-kelvin", quantity: "temperature", fromUnit: "c", toUnit: "k", fromName: "Celsius", toName: "Kelvin", fromAbbr: "°C", toAbbr: "K", keywords: ["c to k", "degrees celsius to kelvin"], tableValues: TEMPS }),
   pair({ slug: "kelvin-to-celsius", quantity: "temperature", fromUnit: "k", toUnit: "c", fromName: "Kelvin", toName: "Celsius", fromAbbr: "K", toAbbr: "°C", keywords: ["k to c", "kelvin to degrees celsius"], tableValues: [0, 100, 173, 200, 233, 253, 263, 273, 283, 293, 298, 303, 310, 313, 323, 333, 353, 373, 473, 573] }),
+  pair({ slug: "fahrenheit-to-kelvin", quantity: "temperature", fromUnit: "f", toUnit: "k", fromName: "Fahrenheit", toName: "Kelvin", fromAbbr: "°F", toAbbr: "K", keywords: ["f to k", "degrees fahrenheit to kelvin"], tableValues: TEMPS }),
+  pair({ slug: "kelvin-to-fahrenheit", quantity: "temperature", fromUnit: "k", toUnit: "f", fromName: "Kelvin", toName: "Fahrenheit", fromAbbr: "K", toAbbr: "°F", keywords: ["k to f", "kelvin to degrees fahrenheit"], tableValues: [0, 100, 173, 200, 233, 253, 263, 273, 283, 293, 298, 303, 310, 313, 323, 333, 353, 373, 473, 573] }),
 
   // Time
   pair({ slug: "hours-to-minutes", quantity: "time", fromUnit: "hour", toUnit: "minute", fromName: "hours", toName: "minutes", fromAbbr: "hr", toAbbr: "min", keywords: ["hr to min", "hours in minutes"], tableValues: SMALL }),
   pair({ slug: "minutes-to-hours", quantity: "time", fromUnit: "minute", toUnit: "hour", fromName: "minutes", toName: "hours", fromAbbr: "min", toAbbr: "hr", keywords: ["min to hr", "minutes in hours"], tableValues: BIG }),
   pair({ slug: "days-to-hours", quantity: "time", fromUnit: "day", toUnit: "hour", fromName: "days", toName: "hours", fromAbbr: "d", toAbbr: "hr", keywords: ["days in hours", "day to hr"], tableValues: SMALL }),
+  pair({ slug: "hours-to-days", quantity: "time", fromUnit: "hour", toUnit: "day", fromName: "hours", toName: "days", fromAbbr: "hr", toAbbr: "d", keywords: ["hours in days", "hr to day"], tableValues: BIG }),
+  pair({ slug: "hours-to-seconds", quantity: "time", fromUnit: "hour", toUnit: "second", fromName: "hours", toName: "seconds", fromAbbr: "hr", toAbbr: "s", keywords: ["hr to sec", "hours in seconds"], tableValues: SMALL }),
+  pair({ slug: "minutes-to-seconds", quantity: "time", fromUnit: "minute", toUnit: "second", fromName: "minutes", toName: "seconds", fromAbbr: "min", toAbbr: "s", keywords: ["min to sec", "minutes in seconds"], tableValues: SMALL }),
+  pair({ slug: "seconds-to-minutes", quantity: "time", fromUnit: "second", toUnit: "minute", fromName: "seconds", toName: "minutes", fromAbbr: "s", toAbbr: "min", keywords: ["sec to min", "seconds in minutes"], tableValues: BIG }),
+  pair({ slug: "days-to-weeks", quantity: "time", fromUnit: "day", toUnit: "week", fromName: "days", toName: "weeks", fromAbbr: "d", toAbbr: "wk", keywords: ["days in weeks", "day to week"] }),
+  pair({ slug: "weeks-to-days", quantity: "time", fromUnit: "week", toUnit: "day", fromName: "weeks", toName: "days", fromAbbr: "wk", toAbbr: "d", keywords: ["weeks in days", "week to day"], tableValues: SMALL }),
 
   // Area
   pair({ slug: "sqft-to-sqm", quantity: "area", fromUnit: "sqft", toUnit: "sqm", fromName: "square feet", toName: "square meters", fromAbbr: "sq ft", toAbbr: "m²", keywords: ["square feet to square meters", "ft2 to m2"] }),
@@ -99,19 +127,30 @@ const UNIT_PAIRS: UnitPairDefinition[] = [
   pair({ slug: "acres-to-hectares", quantity: "area", fromUnit: "acre", toUnit: "hectare", fromName: "acres", toName: "hectares", fromAbbr: "ac", toAbbr: "ha", keywords: ["acre to hectare", "acres to ha"] }),
   pair({ slug: "hectares-to-acres", quantity: "area", fromUnit: "hectare", toUnit: "acre", fromName: "hectares", toName: "acres", fromAbbr: "ha", toAbbr: "ac", keywords: ["hectare to acre", "ha to acres"] }),
   pair({ slug: "acres-to-square-feet", quantity: "area", fromUnit: "acre", toUnit: "sqft", fromName: "acres", toName: "square feet", fromAbbr: "ac", toAbbr: "sq ft", keywords: ["acre to sq ft", "acres to sqft"] }),
+  pair({ slug: "square-feet-to-acres", quantity: "area", fromUnit: "sqft", toUnit: "acre", fromName: "square feet", toName: "acres", fromAbbr: "sq ft", toAbbr: "ac", keywords: ["sq ft to acres", "sqft to acre"], tableValues: BIG }),
 
   // Data storage
   pair({ slug: "gb-to-mb", quantity: "data-storage", fromUnit: "gigabyte", toUnit: "megabyte", fromName: "gigabytes", toName: "megabytes", fromAbbr: "GB", toAbbr: "MB", keywords: ["gigabytes to megabytes", "gb to mb"], tableValues: BIG }),
   pair({ slug: "mb-to-gb", quantity: "data-storage", fromUnit: "megabyte", toUnit: "gigabyte", fromName: "megabytes", toName: "gigabytes", fromAbbr: "MB", toAbbr: "GB", keywords: ["megabytes to gigabytes", "mb to gb"], tableValues: BIG }),
   pair({ slug: "tb-to-gb", quantity: "data-storage", fromUnit: "terabyte", toUnit: "gigabyte", fromName: "terabytes", toName: "gigabytes", fromAbbr: "TB", toAbbr: "GB", keywords: ["terabytes to gigabytes", "tb to gb"], tableValues: BIG }),
+  pair({ slug: "gb-to-tb", quantity: "data-storage", fromUnit: "gigabyte", toUnit: "terabyte", fromName: "gigabytes", toName: "terabytes", fromAbbr: "GB", toAbbr: "TB", keywords: ["gigabytes to terabytes", "gb to tb"], tableValues: BIG }),
+  pair({ slug: "mb-to-kb", quantity: "data-storage", fromUnit: "megabyte", toUnit: "kilobyte", fromName: "megabytes", toName: "kilobytes", fromAbbr: "MB", toAbbr: "KB", keywords: ["megabytes to kilobytes", "mb to kb"], tableValues: SMALL }),
+  pair({ slug: "kb-to-mb", quantity: "data-storage", fromUnit: "kilobyte", toUnit: "megabyte", fromName: "kilobytes", toName: "megabytes", fromAbbr: "KB", toAbbr: "MB", keywords: ["kilobytes to megabytes", "kb to mb"], tableValues: BIG }),
 
   // Pressure
   pair({ slug: "bar-to-psi", quantity: "pressure", fromUnit: "bar", toUnit: "psi", fromName: "bar", toName: "pounds per square inch", fromAbbr: "bar", toAbbr: "psi", keywords: ["bar to psi", "tyre pressure bar to psi"], tableValues: SMALL }),
   pair({ slug: "psi-to-bar", quantity: "pressure", fromUnit: "psi", toUnit: "bar", fromName: "pounds per square inch", toName: "bar", fromAbbr: "psi", toAbbr: "bar", keywords: ["psi to bar", "tire pressure psi to bar"], tableValues: SMALL }),
+  pair({ slug: "kpa-to-psi", quantity: "pressure", fromUnit: "kilopascal", toUnit: "psi", fromName: "kilopascals", toName: "pounds per square inch", fromAbbr: "kPa", toAbbr: "psi", keywords: ["kpa to psi", "tire pressure kpa to psi"] }),
+  pair({ slug: "psi-to-kpa", quantity: "pressure", fromUnit: "psi", toUnit: "kilopascal", fromName: "pounds per square inch", toName: "kilopascals", fromAbbr: "psi", toAbbr: "kPa", keywords: ["psi to kpa", "tire pressure psi to kpa"] }),
+  pair({ slug: "atm-to-psi", quantity: "pressure", fromUnit: "atmosphere", toUnit: "psi", fromName: "atmospheres", toName: "pounds per square inch", fromAbbr: "atm", toAbbr: "psi", keywords: ["atm to psi", "atmospheres to psi"], tableValues: SMALL }),
+  pair({ slug: "psi-to-atm", quantity: "pressure", fromUnit: "psi", toUnit: "atmosphere", fromName: "pounds per square inch", toName: "atmospheres", fromAbbr: "psi", toAbbr: "atm", keywords: ["psi to atm", "psi to atmospheres"] }),
 
   // Energy
   pair({ slug: "calories-to-kilojoules", quantity: "energy", fromUnit: "calorie", toUnit: "kilojoule", fromName: "calories", toName: "kilojoules", fromAbbr: "cal", toAbbr: "kJ", keywords: ["cal to kj", "calories to kj"] }),
   pair({ slug: "kilojoules-to-calories", quantity: "energy", fromUnit: "kilojoule", toUnit: "calorie", fromName: "kilojoules", toName: "calories", fromAbbr: "kJ", toAbbr: "cal", keywords: ["kj to cal", "kj to calories"] }),
+  pair({ slug: "kwh-to-joules", quantity: "energy", fromUnit: "kilowatt-hour", toUnit: "joule", fromName: "kilowatt-hours", toName: "joules", fromAbbr: "kWh", toAbbr: "J", keywords: ["kwh to j", "kilowatt hours to joules"], tableValues: SMALL }),
+  pair({ slug: "btu-to-kwh", quantity: "energy", fromUnit: "btu", toUnit: "kilowatt-hour", fromName: "BTU", toName: "kilowatt-hours", fromAbbr: "BTU", toAbbr: "kWh", keywords: ["btu to kwh", "british thermal units to kwh"], tableValues: BIG }),
+  pair({ slug: "kwh-to-btu", quantity: "energy", fromUnit: "kilowatt-hour", toUnit: "btu", fromName: "kilowatt-hours", toName: "BTU", fromAbbr: "kWh", toAbbr: "BTU", keywords: ["kwh to btu", "kilowatt hours to btu"], tableValues: SMALL }),
 ];
 
 const pairLookup = new Map(UNIT_PAIRS.map((entry) => [entry.slug, entry]));
@@ -170,9 +209,45 @@ export function buildPairFormulaText(pairDef: UnitPairDefinition): string {
     if (pairDef.fromUnit === "k" && pairDef.toUnit === "c") {
       return "°C = K − 273.15. Subtract 273.15 from the Kelvin temperature to get Celsius.";
     }
+    if (pairDef.fromUnit === "f" && pairDef.toUnit === "k") {
+      return "K = (°F − 32) × 5/9 + 273.15. Subtract 32 from Fahrenheit, multiply by 5/9, and add 273.15.";
+    }
+    if (pairDef.fromUnit === "k" && pairDef.toUnit === "f") {
+      return "°F = (K − 273.15) × 9/5 + 32. Subtract 273.15 from Kelvin, multiply by 9/5, and add 32.";
+    }
   }
   const rate = getUnitRate(pairDef);
   return `1 ${pairDef.fromAbbr} = ${rate} ${pairDef.toAbbr}. Multiply the ${pairDef.fromName} value by ${rate} to get ${pairDef.toName}.`;
+}
+
+export function searchUnitPairs(query: string, limit = 6): UnitPairDefinition[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return [];
+  const tokens = normalized.split(/[\s\-_/]+/).filter(Boolean);
+  if (tokens.length === 0) return [];
+
+  const scored: Array<{ pair: UnitPairDefinition; score: number }> = [];
+  for (const entry of UNIT_PAIRS) {
+    const title = buildPairTitle(entry).toLowerCase();
+    const slugText = entry.slug.replace(/-/g, " ").toLowerCase();
+    const haystack = `${title} ${slugText} ${entry.fromName} ${entry.toName} ${entry.fromAbbr} ${entry.toAbbr} ${entry.quantity} ${entry.keywords.join(" ")}`.toLowerCase();
+
+    if (!tokens.every((token) => haystack.includes(token))) continue;
+
+    let score = 10;
+    if (slugText === normalized || entry.slug === normalized) score += 60;
+    if (slugText.startsWith(normalized)) score += 35;
+    if (entry.keywords.some((kw) => kw.toLowerCase() === normalized)) score += 45;
+    if (entry.fromAbbr.toLowerCase() === tokens[0]) score += 20;
+    if (tokens.length >= 2 && entry.toAbbr.toLowerCase() === tokens[tokens.length - 1]) score += 20;
+
+    scored.push({ pair: entry, score });
+  }
+
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((item) => item.pair);
 }
 
 export function buildPairTitle(pairDef: UnitPairDefinition): string {

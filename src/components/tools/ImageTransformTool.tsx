@@ -51,10 +51,12 @@ function getSourceToolIdFromImageMode(mode: ImageMode): ImageToolId {
   if (mode === "resize") return "image-resizer";
   if (mode === "compress") return "image-compressor";
   if (mode === "jpg-to-png") return "jpg-to-png";
+  if (mode === "webp-to-png") return "webp-to-png";
+  if (mode === "webp-to-jpg") return "webp-to-jpg";
   return "png-to-webp";
 }
 
-type ImageMode = "resize" | "compress" | "jpg-to-png" | "png-to-webp";
+type ImageMode = "resize" | "compress" | "jpg-to-png" | "png-to-webp" | "webp-to-png" | "webp-to-jpg";
 type OutputFormatChoice = "original" | OutputMimeType;
 
 interface ImageModeConfig {
@@ -102,6 +104,24 @@ const IMAGE_MODE_CONFIG: Record<ImageMode, ImageModeConfig> = {
     supportsResize: false,
     supportsQuality: true,
   },
+  "webp-to-png": {
+    title: "WebP to PNG Converter",
+    description: "Convert WebP images into universal lossless PNG format with full transparency preserved.",
+    accept: "image/webp,image/png,image/jpeg",
+    fixedOutput: "image/png",
+    defaultOutputChoice: "image/png",
+    supportsResize: false,
+    supportsQuality: false,
+  },
+  "webp-to-jpg": {
+    title: "WebP to JPG Converter",
+    description: "Convert WebP images into universally compatible JPG files with adjustable quality.",
+    accept: "image/webp,image/png,image/jpeg",
+    fixedOutput: "image/jpeg",
+    defaultOutputChoice: "image/jpeg",
+    supportsResize: false,
+    supportsQuality: true,
+  },
 };
 
 const IMAGE_WORKFLOW_SUGGESTIONS_BY_MODE: Record<
@@ -126,6 +146,16 @@ const IMAGE_WORKFLOW_SUGGESTIONS_BY_MODE: Record<
   "png-to-webp": [
     { targetToolId: "image-compressor", label: "Send to compressor" },
     { targetToolId: "image-cropper", label: "Send to cropper" },
+    { targetToolId: "image-to-pdf", label: "Send to Image -> PDF" },
+  ],
+  "webp-to-png": [
+    { targetToolId: "background-remover", label: "Remove background" },
+    { targetToolId: "image-resizer", label: "Send to resizer" },
+    { targetToolId: "image-to-pdf", label: "Send to Image -> PDF" },
+  ],
+  "webp-to-jpg": [
+    { targetToolId: "image-compressor", label: "Send to compressor" },
+    { targetToolId: "image-resizer", label: "Send to resizer" },
     { targetToolId: "image-to-pdf", label: "Send to Image -> PDF" },
   ],
 };
@@ -350,6 +380,10 @@ export function ImageTransformTool({
 
         setProgress(50);
         setStatus("Rendering preview...");
+        if (resolvedOutputMimeType === "image/jpeg") {
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, width, height);
+        }
         context.drawImage(image, 0, 0, width, height);
 
         const qualityValue = lossyOutput ? quality : undefined;

@@ -48,7 +48,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">{t("tool.breadcrumb_home", undefined, "Home")}</Link>
         <span>/</span>
-        <a href={`/${tool.category}`}>{translatedCategoryTitle}</a>
+        <Link href={`/${tool.category}`}>{translatedCategoryTitle}</Link>
         <span>/</span>
         <span aria-current="page">{tool.title}</span>
       </nav>
@@ -57,11 +57,10 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
         <p className="eyebrow">{translatedCategoryShort}</p>
         <h1>{tool.title}</h1>
         <p>{tool.summary}</p>
-        <div className="chip-row">
-          {heroTool ? <span className="chip-link">Hero growth tool</span> : null}
-          <span className="chip-link">No signup for core utility</span>
-          <span className="chip-link">Browser-based where possible</span>
-        </div>
+        <ul className="tool-hero-badges" aria-label="Tool highlights">
+          <li>Free, no signup</li>
+          <li>Runs in your browser where possible</li>
+        </ul>
       </section>
 
       <ToolRenderer tool={tool} />
@@ -165,13 +164,12 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
 
       {nextStepTool ? (
         <section className="content-block info-card">
-          <h2>Use next</h2>
+          <h2>Next step</h2>
           <p>
-            The strongest next step after <strong>{tool.title}</strong> is <strong>{nextStepTool.title}</strong>. This
-            keeps the visitor inside one practical workflow instead of sending them back to the directory.
+            After <strong>{tool.title}</strong>, people often continue with <strong>{nextStepTool.title}</strong>.
           </p>
           <div className="button-row">
-            <a
+            <Link
               className="action-button"
               href={`/${nextStepTool.category}/${nextStepTool.slug}`}
               onClick={() =>
@@ -184,9 +182,9 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
               }
             >
               Open {nextStepTool.title}
-            </a>
+            </Link>
             <Link className="action-button secondary" href="/start-here">
-              View curated shortlist
+              Browse popular tools
             </Link>
           </div>
         </section>
@@ -194,11 +192,11 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
 
       {workflowBundles.length ? (
         <section className="content-block info-card">
-          <h2>Included in workflow bundles</h2>
-          <p>This tool is part of one or more curated paths that turn isolated utility into a complete outcome.</p>
+          <h2>Step-by-step workflows using this tool</h2>
+          <p>Follow a guided sequence of tools to finish the whole job, not just one step.</p>
           <div className="chip-row">
             {workflowBundles.map((bundle) => (
-              <a
+              <Link
                 key={bundle.slug}
                 className="chip-link"
                 href={`/workflows/${bundle.slug}`}
@@ -211,7 +209,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
                 }
               >
                 {bundle.title}
-              </a>
+              </Link>
             ))}
           </div>
         </section>

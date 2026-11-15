@@ -51,6 +51,10 @@ export type CalculatorId =
   | "profit-margin-calculator"
   | "markup-calculator"
   | "vat-calculator"
+  | "percentage-calculator"
+  | "discount-calculator"
+  | "tip-calculator"
+  | "gpa-calculator"
   | "bmi-calculator"
   | "body-fat-calculator"
   | "calorie-needs-calculator"
@@ -111,11 +115,16 @@ export type TextToolId =
   | "paraphrasing-tool"
   | "plagiarism-checker"
   | "password-generator"
-  | "lorem-ipsum-generator";
+  | "lorem-ipsum-generator"
+  | "case-converter";
 
 export type DeveloperToolId =
   | "accessibility-auditor"
   | "scam-shield"
+  | "jwt-decoder"
+  | "regex-tester"
+  | "hash-generator"
+  | "json-csv-converter"
   | "uuid-generator"
   | "url-encoder-decoder"
   | "timestamp-converter"
@@ -140,6 +149,9 @@ export type ImageToolId =
   | "image-compressor"
   | "jpg-to-png"
   | "png-to-webp"
+  | "webp-to-png"
+  | "webp-to-jpg"
+  | "svg-to-png"
   | "image-cropper"
   | "barcode-generator"
   | "image-to-pdf"

@@ -113,9 +113,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
           <h2>Convert the other way</h2>
           <p>
             Need {pairDef.toAbbr} to {pairDef.fromAbbr} instead? Use the dedicated{" "}
-            <a href={`/converters/${reverse.slug}`}>
+            <Link href={`/converters/${reverse.slug}`}>
               {capitalize(reverse.fromName)} to {capitalize(reverse.toName)} converter
-            </a>
+            </Link>
             .
           </p>
         </section>
@@ -135,9 +135,9 @@ export function UnitPairPageContent({ pairDef }: UnitPairPageContentProps) {
         <h2>More unit converters</h2>
         <div className="chip-row">
           {related.map((entry) => (
-            <a key={entry.slug} className="chip-link" href={`/converters/${entry.slug}`}>
+            <Link key={entry.slug} className="chip-link" href={`/converters/${entry.slug}`}>
               {entry.fromAbbr} to {entry.toAbbr}
-            </a>
+            </Link>
           ))}
           <Link className="chip-link" href="/converters">
             All converters
