@@ -1,36 +1,23 @@
-import {
-  Calculator,
-  CreditCard,
-  Code2,
-  Image as ImageIcon,
-  Search,
-  SquareKanban,
-  Waypoints,
-  type LucideProps,
-} from "lucide-react";
+import { Glyph } from "@/components/icons/ToolIcon";
 import type { ToolCategorySlug } from "@/lib/types";
 
-interface CategoryIconProps extends Omit<LucideProps, "ref"> {
+const CATEGORY_GLYPH: Record<ToolCategorySlug, string> = {
+  calculators: "cat-calculators",
+  converters: "cat-converters",
+  "seo-tools": "cat-seo",
+  "image-tools": "cat-image",
+  "branding-tools": "cat-branding",
+  "developer-tools": "cat-developer",
+  "productivity-tools": "cat-productivity",
+};
+
+interface CategoryIconProps {
   category: ToolCategorySlug;
+  size?: number;
+  className?: string;
 }
 
-export function CategoryIcon({ category, size = 16, ...props }: CategoryIconProps) {
-  switch (category) {
-    case "calculators":
-      return <Calculator size={size} {...props} />;
-    case "converters":
-      return <Waypoints size={size} {...props} />;
-    case "seo-tools":
-      return <Search size={size} {...props} />;
-    case "image-tools":
-      return <ImageIcon size={size} {...props} />;
-    case "branding-tools":
-      return <CreditCard size={size} {...props} />;
-    case "developer-tools":
-      return <Code2 size={size} {...props} />;
-    case "productivity-tools":
-      return <SquareKanban size={size} {...props} />;
-    default:
-      return <Search size={size} {...props} />;
-  }
+/** Inline category glyph from the Utiliora icon library (inherits text colour). */
+export function CategoryIcon({ category, size = 16, className }: CategoryIconProps) {
+  return <Glyph name={CATEGORY_GLYPH[category] ?? "spark"} size={size} className={className} />;
 }

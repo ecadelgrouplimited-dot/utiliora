@@ -1,6 +1,6 @@
 "use client";
 
-import { CategoryIcon } from "@/components/CategoryIcon";
+import { ToolIcon } from "@/components/icons/ToolIcon";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
 import { WorkflowBundleCard } from "@/components/WorkflowBundleCard";
@@ -28,41 +28,100 @@ export function HomePageContent({
 }: HomePageContentProps) {
   const { t } = useLocale();
 
+  const title = t("home.title", undefined, "Simple tools. Instant results.");
+  const splitAt = title.indexOf(". ");
+  const titleLead = splitAt > 0 ? title.slice(0, splitAt + 1) : title;
+  const titleTail = splitAt > 0 ? title.slice(splitAt + 2) : "";
+  const orbitTools = heroTools.slice(0, 9);
+
   return (
-    <div className="site-container page-stack">
-      <section className="hero">
-        <p className="eyebrow">{t("home.eyebrow", undefined, "Daily digital work, without friction")}</p>
-        <h1>{t("home.title", undefined, "Do real digital work in seconds")}</h1>
-        <p>
-          {t(
-            "home.description",
-            undefined,
-            "Fast browser-based tools for SEO, creators, developers, business ops, and everyday calculations. No forced signup. No clutter. Just fast outcomes.",
-          )}
-        </p>
-        <div className="hero-cta">
-          <a className="action-link" href="/start-here">
-            {t("home.cta_start_here", undefined, "Start here")}
-          </a>
-          <a className="action-link" href="/workflows">
-            {t("home.cta_workflows", undefined, "Browse workflow bundles")}
-          </a>
-          <a className="action-link" href="/tools">
-            {t("home.cta_explore", undefined, "Explore all tools")}
-          </a>
-          <span>{`${allTools.length}+ ${t("home.tools_live_suffix", undefined, "tools live and growing weekly.")}`}</span>
+    <div className="site-container page-stack u-home">
+      <section className="hero u-hero">
+        <div className="u-hero-glow" aria-hidden="true" />
+        <div className="u-hero-copy">
+          <p className="u-hero-pill">
+            <span className="u-pulse" aria-hidden="true" />
+            {`${allTools.length}+ free tools`} · no signup · runs in your browser
+          </p>
+          <h1>
+            {titleLead}
+            {titleTail ? (
+              <>
+                {" "}
+                <span className="u-grad-text">{titleTail}</span>
+              </>
+            ) : null}
+          </h1>
+          <p className="u-hero-lede">
+            {t(
+              "home.description",
+              undefined,
+              "Fast browser-based tools for SEO, creators, developers, business ops, and everyday calculations. No forced signup. No clutter. Just fast outcomes.",
+            )}
+          </p>
+          <div className="hero-cta u-hero-cta">
+            <a className="u-btn u-btn-primary" href="/tools">
+              {t("home.cta_explore", undefined, "Explore all tools")}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a className="u-btn u-btn-ghost" href="/start-here">
+              {t("home.cta_start_here", undefined, "Start here")}
+            </a>
+            <a className="u-btn u-btn-ghost" href="/workflows">
+              {t("home.cta_workflows", undefined, "Browse workflow bundles")}
+            </a>
+          </div>
+          <dl className="u-stats">
+            <div>
+              <dt>{allTools.length}+</dt>
+              <dd>{t("home.tools_live_suffix", undefined, "tools live and growing weekly.")}</dd>
+            </div>
+            <div>
+              <dt>{workflowBundles.length}</dt>
+              <dd>workflow bundles</dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd>signups required</dd>
+            </div>
+          </dl>
         </div>
-        <div className="chip-row">
-          <span className="chip-link">{heroTools.length} curated hero tools</span>
-          <span className="chip-link">{workflowBundles.length} workflow bundles</span>
-          <span className="chip-link">Browser-first execution</span>
-          <span className="chip-link">No-login core utility</span>
+        <div className="u-hero-orbit" aria-label="Popular tools">
+          {orbitTools.map((tool, index) => (
+            <a
+              key={`orbit-${tool.slug}`}
+              href={`/${tool.category}/${tool.slug}`}
+              className="u-orbit-tile"
+              style={{ animationDelay: `${(index % 5) * -1.3}s` }}
+              title={tool.title}
+            >
+              <ToolIcon slug={tool.slug} category={tool.category} size={58} />
+              <span>{tool.title.replace(/ (Calculator|Generator|Converter|Tool)$/i, "")}</span>
+            </a>
+          ))}
         </div>
+      </section>
+
+      <section className="u-cat-rail" aria-label={t("home.categories_aria", undefined, "Tool categories")}>
+        {categories.map((category) => {
+          const count = getToolsByCategory(category.slug).length;
+          return (
+            <a key={`rail-${category.slug}`} href={`/${category.slug}`} className={`u-cat-pill cat-${category.slug}`}>
+              <ToolIcon category={category.slug} size={36} />
+              <span>
+                <strong>{t(`category.${category.slug}.title`, undefined, category.title)}</strong>
+                <small>{t("home.tools_available", { count }, `${count} tools available`)}</small>
+              </span>
+            </a>
+          );
+        })}
       </section>
 
       <ToolSearch tools={allTools} />
 
-      <section className="content-block info-card">
+      <section className="content-block info-card u-band">
         <div className="section-head">
           <h2>{t("home.featured_workflows", undefined, "Start with ready-made workflows")}</h2>
           <a href="/workflows">{t("home.view_all_workflows", undefined, "View all workflows")}</a>
@@ -100,10 +159,10 @@ export function HomePageContent({
           const description = t(`category.${category.slug}.description`, undefined, category.description);
 
           return (
-            <article key={category.slug} className="category-card">
+            <article key={category.slug} className={`category-card u-card cat-${category.slug}`}>
+              <ToolIcon category={category.slug} size={48} />
               <h2>
-                <CategoryIcon category={category.slug} size={16} />
-                <a href={`/${category.slug}`}>{title}</a>
+                <a href={`/${category.slug}`} className="u-card-link">{title}</a>
               </h2>
               <p>{description}</p>
               <small>{t("home.tools_available", { count }, `${count} tools available`)}</small>

@@ -6,6 +6,7 @@ import { RelatedTools } from "@/components/RelatedTools";
 import { SocialSharePrompt } from "@/components/SocialSharePrompt";
 import { ToolRenderer } from "@/components/ToolRenderer";
 import { useLocale } from "@/components/LocaleProvider";
+import { ToolIcon } from "@/components/icons/ToolIcon";
 import { trackEvent } from "@/lib/analytics";
 import { getToolPrimaryNextStep, getWorkflowBundlesForTool, isHeroTool } from "@/lib/growth";
 import { buildToolFaqWithArticle, type ToolArticle } from "@/lib/tool-articles";
@@ -52,7 +53,9 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
         <span aria-current="page">{tool.title}</span>
       </nav>
 
-      <section className="tool-hero">
+      <section className={`tool-hero u-tool-hero cat-${tool.category}`}>
+        <ToolIcon slug={tool.slug} category={tool.category} size={68} className="u-tool-hero-icon" />
+        <div className="u-tool-hero-body">
         <p className="eyebrow">{translatedCategoryShort}</p>
         <h1>{tool.title}</h1>
         <p>{tool.summary}</p>
@@ -60,6 +63,7 @@ export function ToolPageContent({ tool, categoryTitle, relatedTools, affiliateOf
           <li>Free, no signup</li>
           <li>Runs in your browser where possible</li>
         </ul>
+        </div>
       </section>
 
       <ToolRenderer tool={tool} />

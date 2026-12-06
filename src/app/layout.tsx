@@ -5,10 +5,12 @@ import "./globals.css";
 import { AccessibilityFab } from "@/components/AccessibilityFab";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { MonetagScript } from "@/components/MonetagScript";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { DEFAULT_LOCALE, LOCALE_COOKIE_KEY, LOCALE_STORAGE_KEY } from "@/lib/i18n";
+import { MONETAG } from "@/lib/monetag";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 const GA_MEASUREMENT_ID = "G-1KYZN51H12";
@@ -149,7 +151,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#174f86",
+  themeColor: "#5b45f5",
 };
 
 export default function RootLayout({
@@ -163,7 +165,9 @@ export default function RootLayout({
         <Script id="locale-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: localeBootScript }} />
         <Script id="accessibility-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: accessibilityBootScript }} />
         <meta name="google-adsense-account" content="ca-pub-2871314794508861" />
+        {MONETAG.verification ? <meta name="monetag" content={MONETAG.verification} /> : null}
         <AdSenseScript />
+        <MonetagScript />
         <Script id="ga-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
         <Script id="ga-boot" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: googleAnalyticsBootScript }} />
       </head>

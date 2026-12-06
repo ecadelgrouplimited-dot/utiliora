@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { ToolIcon } from "@/components/icons/ToolIcon";
 import type { ToolCategorySlug, ToolDefinition } from "@/lib/types";
 import { buildPairTitle, getUnitRate, searchUnitPairs } from "@/lib/unit-pairs";
 
@@ -111,21 +113,27 @@ export function ToolSearch({ tools }: ToolSearchProps) {
   const totalCount = results.length + unitPairMatches.length;
 
   return (
-    <section className="search-panel" aria-label="Tool search">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-        <label className="field-label" htmlFor="tool-search-input" style={{ margin: 0 }}>
-          {t("tool_search.label", undefined, "Search 95+ tools & 90+ unit converters")}
+    <section className="search-panel u-search" aria-label="Tool search">
+      <div className="u-search-head">
+        <label className="field-label" htmlFor="tool-search-input">
+          {t("tool_search.label", undefined, "Search tools & unit converters")}
         </label>
-        <span className="pill" style={{ fontSize: "0.72rem" }} aria-hidden="true">
-          Press / or ⌘K to search
+        <span className="u-kbd-hint" aria-hidden="true">
+          Press <kbd>/</kbd> or <kbd>⌘</kbd>
+          <kbd>K</kbd>
         </span>
       </div>
-      <div style={{ position: "relative" }}>
+      <div className="u-search-box">
+        <svg className="u-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m15.5 15.5 5 5" />
+        </svg>
         <input
           ref={inputRef}
           id="tool-search-input"
-          className="text-input"
+          className="text-input u-search-input"
           type="search"
+          autoComplete="off"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t(
@@ -135,61 +143,57 @@ export function ToolSearch({ tools }: ToolSearchProps) {
           )}
         />
       </div>
-      <div className="hero-badges" style={{ marginTop: "0.15rem", gap: "0.35rem" }}>
+      <div className="u-filter-row" role="group" aria-label="Filter by category">
         {CATEGORY_FILTERS.map((cat) => (
           <button
             key={cat.value}
             type="button"
-            className="action-button"
+            className={`u-filter${activeCategory === cat.value ? " is-active" : ""}${cat.value !== "all" ? ` cat-${cat.value}` : ""}`}
+            aria-pressed={activeCategory === cat.value}
             onClick={() => setActiveCategory(cat.value)}
-            style={{
-              padding: "0.26rem 0.62rem",
-              fontSize: "0.76rem",
-              background: activeCategory === cat.value ? "var(--accent)" : undefined,
-              color: activeCategory === cat.value ? "#fff" : undefined,
-            }}
           >
+            {cat.value !== "all" ? <CategoryIcon category={cat.value} size={14} /> : null}
             {cat.label}
           </button>
         ))}
       </div>
       {!query && (
-        <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", flexWrap: "wrap" }}>
-          <span className="supporting-text" style={{ fontSize: "0.76rem" }}>Trending:</span>
+        <div className="u-trending">
+          <span>Trending</span>
           {QUICK_SEARCH_CHIPS.map((chip) => (
-            <button
-              key={chip}
-              type="button"
-              className="pill"
-              onClick={() => setQuery(chip)}
-              style={{ cursor: "pointer", background: "var(--surface)", fontSize: "0.74rem" }}
-            >
+            <button key={chip} type="button" className="u-trend-chip" onClick={() => setQuery(chip)}>
               {chip}
             </button>
           ))}
         </div>
       )}
-      <p className="supporting-text">
+      <p className="supporting-text u-search-count">
         {query
           ? t("tool_search.results_found", { count: totalCount }, `${totalCount} result(s) found.`)
-          : t("tool_search.popular_tools", undefined, "Popular & featured tools:")}
+          : t("tool_search.popular_tools", undefined, "Popular & featured tools")}
       </p>
-      <ul className="search-results" role="list">
+      <ul className="search-results u-results" role="list">
         {unitPairMatches.map((pair) => (
           <li key={`pair-${pair.slug}`}>
-            <a href={`/converters/${pair.slug}`}>
-              <span>{buildPairTitle(pair)}</span>
-              <small>
-                Instant unit converter · 1 {pair.fromAbbr} = {getUnitRate(pair)} {pair.toAbbr}
-              </small>
+            <a href={`/converters/${pair.slug}`} className="u-result">
+              <ToolIcon category="converters" size={40} variant="soft" />
+              <span className="u-result-text">
+                <span className="u-result-title">{buildPairTitle(pair)}</span>
+                <small>
+                  Instant unit converter · 1 {pair.fromAbbr} = {getUnitRate(pair)} {pair.toAbbr}
+                </small>
+              </span>
             </a>
           </li>
         ))}
         {results.map((tool) => (
           <li key={`${tool.category}-${tool.slug}`}>
-            <a href={`/${tool.category}/${tool.slug}`}>
-              <span>{tool.title}</span>
-              <small>{tool.summary}</small>
+            <a href={`/${tool.category}/${tool.slug}`} className="u-result">
+              <ToolIcon slug={tool.slug} category={tool.category} size={40} />
+              <span className="u-result-text">
+                <span className="u-result-title">{tool.title}</span>
+                <small>{tool.summary}</small>
+              </span>
             </a>
           </li>
         ))}
