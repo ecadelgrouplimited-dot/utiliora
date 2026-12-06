@@ -2,7 +2,7 @@
 // Source: scripts/monitag/sw.js. Kept at the top so Monetag's verifier finds it.
 self.options = {
     "domain": "5gvci.com",
-    "zoneId": 12252666
+    "zoneId": 12438790
 }
 self.lary = ""
 try {
@@ -12,7 +12,7 @@ try {
 }
 
 // ── Utiliora PWA ──────────────────────────────────────────────────────
-const CACHE_NAME = "utiliora-shell-v4";
+const CACHE_NAME = "utiliora-shell-v5";
 const OFFLINE_URL = "/offline.html";
 const APP_SHELL = [
   OFFLINE_URL,

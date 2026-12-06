@@ -15,8 +15,8 @@
  */
 export const MONETAG = {
   verification: "",
-  tagSrc: "",
-  zoneId: "12252666",
+  tagSrc: "https://quge5.com/88/tag.min.js",
+  zoneId: "321593",
 } as const;
 
 /** Paths where ads must never load. */
