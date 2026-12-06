@@ -16,7 +16,7 @@
 export const MONETAG = {
   verification: "",
   tagSrc: "",
-  zoneId: "",
+  zoneId: "12252666",
 } as const;
 
 /** Paths where ads must never load. */

@@ -1,4 +1,18 @@
-const CACHE_NAME = "utiliora-shell-v3";
+// ── Monetag (push notifications + site verification) ─────────────────
+// Source: scripts/monitag/sw.js. Kept at the top so Monetag's verifier finds it.
+self.options = {
+    "domain": "5gvci.com",
+    "zoneId": 12252666
+}
+self.lary = ""
+try {
+  importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+} catch (error) {
+  // Ad blockers can block this import; never let it break the PWA worker below.
+}
+
+// ── Utiliora PWA ──────────────────────────────────────────────────────
+const CACHE_NAME = "utiliora-shell-v4";
 const OFFLINE_URL = "/offline.html";
 const APP_SHELL = [
   OFFLINE_URL,
