@@ -31,6 +31,9 @@ function toTitleCase(value: string): string {
     .join(" ");
 }
 
+/** Built once: a fresh array per render made effects depending on it re-run every render (infinite loop). */
+const CATEGORIES = getCategories();
+
 function buildRecentDockEntry(pathname: string, categories: ReturnType<typeof getCategories>): RecentDockEntry | null {
   const normalized = pathname.replace(/\/+$/, "") || "/";
   const segments = normalized.split("/").filter(Boolean);
@@ -60,7 +63,7 @@ function buildRecentDockEntry(pathname: string, categories: ReturnType<typeof ge
 }
 
 export function SiteHeader() {
-  const categories = getCategories();
+  const categories = CATEGORIES;
   const pathname = usePathname();
   const { t } = useLocale();
   const [recentDockEntry, setRecentDockEntry] = useState<RecentDockEntry | null>(null);

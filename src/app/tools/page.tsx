@@ -4,8 +4,8 @@ import { SITE_NAME, absoluteUrl, ogImages } from "@/lib/site";
 import { getAllTools } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "All Tools",
-  description: "Browse the full Utiliora tool library across calculators, converters, SEO, image, and developer tools.",
+  title: `All Free Online Tools – ${getAllTools().length}+ Calculators, Converters & More`,
+  description: `Browse ${getAllTools().length}+ free online tools: calculators, unit converters, SEO and writing tools, image and PDF tools, developer utilities and productivity apps. No signup.`,
   keywords: [
     "all online tools",
     "free calculator directory",

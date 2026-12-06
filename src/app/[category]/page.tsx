@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { CategoryPageContent } from "@/components/pages/CategoryPageContent";
 import { getAffiliateOfferForCategory } from "@/lib/affiliates";
 import { getCategory, orderedCategorySlugs } from "@/lib/categories";
-import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import { absoluteUrl, ogImages, SITE_NAME } from "@/lib/site";
 import { getToolsByCategory } from "@/lib/tools";
 import { getAllUnitPairs } from "@/lib/unit-pairs";
+import { getCategoryContent } from "@/lib/category-content";
+import { ORGANIZATION_SCHEMA, WEBSITE_REF } from "@/lib/seo";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -30,23 +32,27 @@ export async function generateMetadata({ params: paramsPromise }: CategoryPagePr
     ]),
   ).slice(0, 20);
 
+  const content = getCategoryContent(category.slug, tools.length);
   return {
-    title: category.title,
-    description: category.description,
+    title: content.seoTitle,
+    description: content.seoDescription,
     keywords,
     alternates: {
       canonical: `/${category.slug}`,
     },
     openGraph: {
-      title: `${category.title} | ${SITE_NAME}`,
-      description: category.description,
+      title: `${content.seoTitle} | ${SITE_NAME}`,
+      description: content.seoDescription,
       url: absoluteUrl(`/${category.slug}`),
       type: "website",
+      siteName: SITE_NAME,
+      images: ogImages(`/${category.slug}/opengraph-image`),
     },
     twitter: {
       card: "summary_large_image",
-      title: `${category.title} | ${SITE_NAME}`,
-      description: category.description,
+      title: `${content.seoTitle} | ${SITE_NAME}`,
+      description: content.seoDescription,
+      images: ogImages(`/${category.slug}/opengraph-image`),
     },
   };
 }
@@ -59,17 +65,25 @@ export default async function CategoryPage({ params: paramsPromise }: CategoryPa
   const tools = getToolsByCategory(category.slug);
   const categoryAffiliateOffer = getAffiliateOfferForCategory(category.slug);
   const unitPairs = category.slug === "converters" ? getAllUnitPairs() : undefined;
+  const content = getCategoryContent(category.slug, tools.length);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
   const categorySchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${category.title} | ${SITE_NAME}`,
-    description: category.description,
+    name: content.seoTitle,
+    description: content.seoDescription,
     url: absoluteUrl(`/${category.slug}`),
-    isPartOf: {
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: SITE_ORIGIN,
-    },
+    inLanguage: "en",
+    isPartOf: WEBSITE_REF,
+    publisher: ORGANIZATION_SCHEMA,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: tools.map((tool, index) => ({
@@ -106,10 +120,11 @@ export default async function CategoryPage({ params: paramsPromise }: CategoryPa
         tools={tools}
         categoryAffiliateOffer={categoryAffiliateOffer}
         unitPairs={unitPairs}
+        content={content}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([categorySchema, breadcrumbSchema]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([categorySchema, breadcrumbSchema, faqSchema]) }}
       />
     </>
   );

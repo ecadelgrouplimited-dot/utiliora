@@ -32,6 +32,10 @@ function ToolLoading() {
     </section>
   );
 }
+const PercentageStudio = dynamic(() => import("@/components/tools/flagship/PercentageStudio").then((m) => m.PercentageStudio), { loading: ToolLoading });
+const BmiStudio = dynamic(() => import("@/components/tools/flagship/BmiStudio").then((m) => m.BmiStudio), { loading: ToolLoading });
+const AgeStudio = dynamic(() => import("@/components/tools/flagship/AgeStudio").then((m) => m.AgeStudio), { loading: ToolLoading });
+const PasswordStudio = dynamic(() => import("@/components/tools/flagship/PasswordStudio").then((m) => m.PasswordStudio), { loading: ToolLoading });
 const AccessibilityAuditorTool = dynamic(() => import("@/components/tools/AccessibilityAuditorTool").then((m) => m.AccessibilityAuditorTool), { loading: ToolLoading });
 const AdSenseReadinessAuditorTool = dynamic(() => import("@/components/tools/AdSenseReadinessAuditorTool").then((m) => m.AdSenseReadinessAuditorTool), { loading: ToolLoading });
 const AiDetectorTool = dynamic(() => import("@/components/tools/AiDetectorTool").then((m) => m.AiDetectorTool), { loading: ToolLoading });
@@ -340,9 +344,27 @@ function ProductivityTool({ id }: { id: ProductivityToolId }) {
   }
 }
 
+/** Flagship tools with a purpose-built interface, keyed by slug. */
+function renderFlagship(slug: string) {
+  switch (slug) {
+    case "percentage-calculator":
+      return <PercentageStudio />;
+    case "bmi-calculator":
+      return <BmiStudio />;
+    case "age-calculator":
+      return <AgeStudio />;
+    case "password-generator":
+      return <PasswordStudio />;
+    default:
+      return null;
+  }
+}
+
 export function ToolRenderer({ tool }: ToolRendererProps) {
   const { t } = useLocale();
   const engine = tool.engine;
+  const flagship = renderFlagship(tool.slug);
+  if (flagship) return flagship;
   switch (engine.kind) {
     case "calculator":
       return <CalculatorTool id={engine.id} />;

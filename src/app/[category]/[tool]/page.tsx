@@ -6,6 +6,7 @@ import { getCategory } from "@/lib/categories";
 import { absoluteUrl, ogImages, SITE_NAME } from "@/lib/site";
 import { buildToolFaqWithArticle, getToolArticle } from "@/lib/tool-articles";
 import { buildToolGuidance } from "@/lib/tool-content";
+import { buildToolSeoDescription, buildToolSeoTitle, ORGANIZATION_SCHEMA, WEBSITE_REF } from "@/lib/seo";
 import { getAllTools, getRelatedTools, getToolByCategoryAndSlug } from "@/lib/tools";
 import { UnitPairPageContent } from "@/components/pages/UnitPairPageContent";
 import {
@@ -71,24 +72,27 @@ export async function generateMetadata({ params: paramsPromise }: ToolPageProps)
       robots: { index: true, follow: true },
     };
   }
+  const seoTitle = buildToolSeoTitle(tool);
+  const seoDescription = buildToolSeoDescription(tool);
   return {
-    title: tool.title,
-    description: tool.description,
+    title: seoTitle,
+    description: seoDescription,
     keywords: Array.from(new Set([...tool.keywords, tool.title.toLowerCase(), `${tool.category} tool`, "utiliora"])),
     alternates: {
       canonical: `/${tool.category}/${tool.slug}`,
     },
     openGraph: {
-      title: tool.title,
-      description: tool.description,
+      title: seoTitle,
+      description: seoDescription,
+      siteName: SITE_NAME,
       url: absoluteUrl(`/${tool.category}/${tool.slug}`),
       type: "article",
       images: ogImages(`/${tool.category}/${tool.slug}/opengraph-image`),
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.title} | ${SITE_NAME}`,
-      description: tool.description,
+      title: `${seoTitle} | ${SITE_NAME}`,
+      description: seoDescription,
       images: ogImages(`/${tool.category}/${tool.slug}/opengraph-image`),
     },
     robots: {
@@ -106,14 +110,23 @@ function buildJsonLd(
   toolSlug: string,
   faq: Array<{ question: string; answer: string }>,
   steps?: string[],
+  extras?: { keywords?: string[]; features?: string[] },
 ) {
   const url = absoluteUrl(`/${categorySlug}/${toolSlug}`);
   const softwareApplication = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${url}#app`,
     name: toolTitle,
-    applicationCategory: categoryTitle,
+    applicationCategory: categorySlug === "developer-tools" ? "DeveloperApplication" : "UtilitiesApplication",
+    applicationSubCategory: categoryTitle,
     operatingSystem: "Any",
+    inLanguage: "en",
+    image: absoluteUrl(`/${categorySlug}/${toolSlug}/opengraph-image`),
+    ...(extras?.keywords?.length ? { keywords: extras.keywords.join(", ") } : {}),
+    ...(extras?.features?.length ? { featureList: extras.features } : {}),
+    publisher: ORGANIZATION_SCHEMA,
+    isPartOf: WEBSITE_REF,
     browserRequirements: "Requires JavaScript. Runs locally in modern browsers.",
     isAccessibleForFree: true,
     offers: {
@@ -218,6 +231,10 @@ export default async function ToolPage({ params: paramsPromise }: ToolPageProps)
     tool.slug,
     buildToolFaqWithArticle(tool, article),
     guidance.steps,
+    {
+      keywords: tool.keywords,
+      features: (article?.useCases ?? guidance.outcomes).slice(0, 6),
+    },
   );
 
   return (
